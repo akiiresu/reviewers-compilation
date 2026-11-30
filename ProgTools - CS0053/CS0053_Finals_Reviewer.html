@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CS0053 Finals Reviewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf1;--surface:#fff;--surface-sunk:#f3f6f9;--ink:#19222e;--ink-soft:#5a6875;--rule:#d3dae1;--accent:#1d5b8f;--right:#136b45;--right-bg:#e2f3ea;--wrong:#a32a1f;--wrong-bg:#fbe8e5;--skip:#8a6a17;--skip-bg:#fbf1da;--shadow:0 1px 0 rgba(25,34,46,.06),0 10px 24px -18px rgba(25,34,46,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a21;--surface:#1d242d;--surface-sunk:#232b35;--ink:#e6ebf0;--ink-soft:#9aa7b4;--rule:#313b47;--accent:#6fb0e6;--right:#5cc994;--right-bg:#17352a;--wrong:#f09489;--wrong-bg:#3a1f1c;--skip:#e0bd6a;--skip-bg:#332a15;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 24px -18px rgba(0,0,0,.8)}}
+:root[data-theme="dark"]{--bg:#151a21;--surface:#1d242d;--surface-sunk:#232b35;--ink:#e6ebf0;--ink-soft:#9aa7b4;--rule:#313b47;--accent:#6fb0e6;--right:#5cc994;--right-bg:#17352a;--wrong:#f09489;--wrong-bg:#3a1f1c;--skip:#e0bd6a;--skip-bg:#332a15;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 24px -18px rgba(0,0,0,.8)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:clamp(16px,4vw,44px) clamp(12px,4vw,24px) 72px}
+.wrap{max-width:660px;margin:0 auto}
+.masthead{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.masthead .code{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--accent);border:1px solid var(--rule);border-radius:3px;padding:.15rem .4rem;background:var(--surface)}
+.masthead h1{font-size:1.15rem;font-weight:600;margin:0;letter-spacing:-.01em}
+.masthead p{margin:0;color:var(--ink-soft);font-size:.85rem}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);padding:clamp(18px,4vw,28px)}
+.field{margin-bottom:1.5rem}.field>.lede{font-size:.9rem;font-weight:600;margin:0 0 .15rem}.field>.hint{font-size:.82rem;color:var(--ink-soft);margin:0 0 .7rem}
+.segs{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg{flex:1 1 150px;text-align:left;cursor:pointer;background:var(--surface-sunk);border:1px solid var(--rule);border-radius:5px;padding:.6rem .7rem;color:var(--ink);font:inherit;font-size:.88rem;transition:border-color .15s,background .15s}
+.seg .n{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--ink-soft);margin-top:.15rem}
+.seg[aria-pressed="true"]{border-color:var(--accent);background:var(--surface);box-shadow:inset 0 0 0 1px var(--accent)}.seg[aria-pressed="true"] .n{color:var(--accent)}
+.switch{display:flex;align-items:flex-start;gap:.65rem;padding:.55rem 0;cursor:pointer}.switch input{margin:.25rem 0 0;width:1.05rem;height:1.05rem;accent-color:var(--accent);flex:none}.switch span{font-size:.9rem}.switch small{display:block;color:var(--ink-soft);font-size:.8rem}
+.btn{font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;border-radius:5px;padding:.65rem 1.15rem;border:1px solid var(--accent);background:var(--accent);color:#fff;transition:filter .15s}
+.btn:hover:not(:disabled){filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--accent)}.btn.quiet{background:transparent;color:var(--ink-soft);border-color:var(--rule)}.btn:disabled{opacity:.4;cursor:default}.btn.sm{font-size:.85rem;padding:.5rem .8rem}
+.btnrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.meter{display:flex;gap:3px;margin-bottom:1.1rem}.meter i{flex:1;height:4px;border-radius:2px;background:var(--rule)}.meter i.ok{background:var(--right)}.meter i.no{background:var(--wrong)}.meter i.sk{background:var(--skip)}.meter i.now{background:var(--accent);height:6px;margin-top:-1px}
+.qhead{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.4rem,1fr));gap:.3rem;padding:.8rem;margin-bottom:1.1rem;background:var(--surface-sunk);border:1px solid var(--rule);border-radius:5px}
+.jump{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:500;cursor:pointer;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--ink-soft);padding:.4rem 0;transition:.12s}
+.jump:hover{border-color:var(--accent);color:var(--accent)}.jump.ok{background:var(--right-bg);border-color:var(--right);color:var(--right)}.jump.no{background:var(--wrong-bg);border-color:var(--wrong);color:var(--wrong)}.jump.sk{background:var(--skip-bg);border-color:var(--skip);color:var(--skip)}.jump.now{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.75rem;font-size:.74rem;color:var(--ink-soft);font-family:"IBM Plex Mono",monospace;margin-top:.2rem}.legend s{text-decoration:none;display:inline-flex;align-items:center;gap:.3rem}.legend b{width:.55rem;height:.55rem;border-radius:2px;display:inline-block}
+.review-layout{display:grid;grid-template-columns:clamp(76px,12vw,118px) minmax(0,1fr);gap:.8rem;align-items:start}.number-side{position:sticky;top:1rem;min-width:0}.number-side .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem;padding:.35rem;margin:.45rem 0 0;max-height:65vh;overflow-y:auto;overscroll-behavior:contain}.number-side .jump{font-size:.68rem;padding:.2rem 0;border-radius:3px}.number-side .legend{display:grid;gap:.2rem;font-size:.62rem}.numbers-hidden{padding:.45rem .3rem;background:var(--surface-sunk);border:1px solid var(--rule);border-radius:4px;text-align:center}.numbers-hidden strong{font-family:"IBM Plex Mono",monospace;font-size:1.1rem;color:var(--accent)}.percentage-track{height:5px;background:var(--rule);border-radius:3px;overflow:hidden;margin-top:.3rem}.percentage-track i{display:block;height:100%;background:var(--right)}.numbers-hidden small{display:block;font-size:.63rem;color:var(--ink-soft)}.number-toggle{width:100%;font-size:.65rem!important;padding:.3rem .2rem!important;line-height:1.2}.answer-side{min-width:0}.qtext{font-size:1.06rem;font-weight:500;margin:0 0 1.1rem;line-height:1.45}.qtext p{margin:0 0 .6rem}.qtext p:last-child{margin-bottom:0}.qtext p{margin:0 0 .6rem}.qtext p:last-child{margin-bottom:0}
+.qtext pre.code{background:var(--surface-sunk);border:1px solid var(--rule);border-radius:5px;padding:.7rem .8rem;margin:.3rem 0 .8rem;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:400;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+.multinote{display:inline-block;margin-left:.5rem;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;color:var(--accent);background:var(--surface-sunk);border:1px solid var(--rule);border-radius:3px;padding:.1rem .4rem;vertical-align:middle}
+.choices{display:flex;flex-direction:column;gap:.45rem}
+.choice{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);cursor:pointer;background:var(--surface-sunk);border:1px solid var(--rule);border-radius:5px;padding:.7rem .8rem;transition:border-color .12s,background .12s}
+.choice:hover:not(:disabled){border-color:var(--accent)}.choice:disabled{cursor:default}
+.choice .key{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--ink-soft);flex:none;width:1.2rem;padding-top:.1rem}
+.choice .mark{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;flex:none;padding-top:.1rem}
+.choice.picked{border-color:var(--accent);background:var(--surface);box-shadow:inset 0 0 0 1px var(--accent)}.choice.picked .key{color:var(--accent)}
+.choice.right{background:var(--right-bg);border-color:var(--right);color:var(--right)}.choice.right .key{color:var(--right)}
+.choice.wrong{background:var(--wrong-bg);border-color:var(--wrong);color:var(--wrong)}.choice.wrong .key{color:var(--wrong)}.choice.dim{opacity:.5}
+.btn:focus-visible,.seg:focus-visible,.choice:focus-visible,.jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verdict{margin-top:1rem;font-size:.9rem;display:none}.verdict.show{display:block}.verdict b{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.02em}.verdict.hit b{color:var(--right)}.verdict.miss b{color:var(--wrong)}.verdict p{margin:.2rem 0 0;color:var(--ink-soft)}
+.nav{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:1.3rem;border-top:1px solid var(--rule);padding-top:1rem}.nav .spacer{flex:1}
+.pending{font-size:.78rem;color:var(--skip);font-family:"IBM Plex Mono",monospace}
+.score{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .3rem}.score b{font-family:"IBM Plex Mono",monospace;font-size:3rem;font-weight:600;line-height:1;letter-spacing:-.03em}.score span{color:var(--ink-soft);font-size:.9rem}
+.scoreline{color:var(--ink-soft);font-size:.9rem;margin:0 0 1.4rem}
+.review{border-top:1px solid var(--rule);margin-top:1.4rem;padding-top:1rem}.review h2{font-size:.85rem;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink-soft);margin:0 0 .8rem}
+.miss{border-left:2px solid var(--wrong);padding:.1rem 0 .1rem .7rem;margin-bottom:1rem}.miss.unans{border-color:var(--skip)}.miss p{margin:0;font-size:.92rem}.miss .yours{color:var(--wrong);font-size:.85rem;margin-top:.25rem}.miss .none{color:var(--skip);font-size:.85rem;margin-top:.25rem}.miss .truth{color:var(--right);font-size:.85rem}.miss.hit{border-color:var(--right)}.miss .ok{color:var(--right);font-size:.85rem;margin-top:.25rem}
+.foot{margin-top:1.2rem;font-size:.78rem;color:var(--ink-soft);text-align:center}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-left:max(clamp(12px,4vw,24px),env(safe-area-inset-left,0px));padding-right:max(clamp(12px,4vw,24px),env(safe-area-inset-right,0px))}
+.grid{position:relative}
+.choice{min-height:2.75rem;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.jump{touch-action:manipulation}
+@media (pointer:coarse){.btn{min-height:2.6rem}.jump{min-height:2.2rem}}
+@media (max-width:620px){.review-layout{grid-template-columns:68px minmax(0,1fr);gap:.55rem}.number-side .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.number-side .legend{font-size:.57rem}}
+@media (max-width:480px){.review-layout{grid-template-columns:56px minmax(0,1fr);gap:.4rem}.number-side .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem;padding:.25rem}.number-side .jump{font-size:.6rem;padding:.15rem 0}.number-side .legend{font-size:.52rem}.number-toggle{font-size:.58rem!important}.grid{grid-template-columns:repeat(auto-fill,minmax(2rem,1fr));gap:.25rem;padding:.6rem}.jump{font-size:.75rem;padding:.35rem 0}.nav .btn{flex:1 1 auto}.legend{gap:.5rem}.qhead{flex-wrap:wrap;gap:.2rem 1rem}}
+@media (orientation:landscape) and (max-height:520px){body{padding-top:12px;padding-bottom:40px}.wrap{max-width:860px}.masthead{margin-bottom:.7rem}.panel{padding:14px 18px}.meter{margin-bottom:.7rem}.qhead{margin-bottom:.7rem}.grid{max-height:5.4rem;overflow-y:auto;overscroll-behavior:contain;padding:.5rem;margin-bottom:.8rem}.qtext{font-size:1rem;margin-bottom:.8rem}.choice{padding:.5rem .7rem}.nav{margin-top:1rem;padding-top:.8rem}.score b{font-size:2.4rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.head-spacer{flex:1}.header-btn{font:inherit;font-size:.78rem;color:var(--accent);background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:.3rem .5rem;cursor:pointer}.header-btn:hover{border-color:var(--accent)}.header-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.shortcut-help{max-width:660px;margin:-.6rem auto 1rem;padding:.7rem .9rem;border:1px solid var(--rule);border-radius:5px;background:var(--surface);font-size:.78rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:.35rem 1rem}.shortcut-help[hidden]{display:none}.shortcut-help strong{color:var(--ink);width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead"><span class="code" id="subject-code"></span><h1 id="subject-title"></h1><p id="subject-subtitle"></p><span class="head-spacer"></span><button class="header-btn" id="help-toggle" type="button" aria-expanded="false" aria-controls="shortcut-help" title="Keyboard shortcuts (?)">Shortcuts ?</button><button class="header-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">Dark mode</button></header>
+  <div class="shortcut-help" id="shortcut-help" hidden><strong>Keyboard shortcuts</strong><span>A–I or 1–9: choose an answer</span><span>← / P: previous</span><span>→ / N / Enter: next</span><span>S: skip</span><span>F: finish and score</span><span>?: show or hide shortcuts</span><span>D: toggle dark mode</span></div>
+  <main id="stage" class="panel"></main>
+  <p class="foot" id="question-count"></p>
+  <p class="foot">If you'd like to study this material offline, <a href="#" onclick="downloadFile('raw github link', 'AaronV-CS0053_Finals_Reviewer.html')">download it here.</a></p>
+  <button id="back-btn" onclick="window.location.href='../index.html'">Back</button>
+</div>
+<script>
+// Add validated questions here. See REVIEWER_TEMPLATE.md for the format.
+const BANK=[
+  {"q":"Which of the following best describes a coding standard?","c":["A personal style preference of the programmer","A set of agreed-upon rules for writing consistent, maintainable code","A debugging process to find and fix errors","A tool that automatically generates code"],"a":1},
+  {"q":"Coding standards make it easier to maintain software over time.","c":["True","False"],"a":0},
+  {"q":"Coding standards are important because they:","c":["Automatically fix all bugs","Help maintain code readability, consistency, and quality","Ensure every developer uses the same programming language","Eliminate the need for testing"],"a":1},
+  {"q":"Which of the following is NOT considered a software development tool?","c":["Integrated Development Environment (IDE)","Version Control System","Waterfall Model","Debugger"],"a":2},
+  {"q":"Why are coding standards important in team projects?","c":["They automatically fix all bugs in a program","They make code run faster","They ensure that all developers write code in a consistent and understandable way","They replace the need for testing"],"a":2},
+  {"q":"Which statement about coding standards is TRUE?","c":["They remove the need for debugging","They are only useful for large organizations","They automatically optimize program performance","They make it easier for teams to collaborate on projects"],"a":3},
+  {"q":"What is the main difference between coding standards and coding conventions?","c":["Conventions apply only to one programming language, standards apply to all","Standards are required rules, while conventions are more like guidelines","Standards are for beginners, conventions are for experts","Standards are optional, while conventions are mandatory"],"a":1},
+  {"q":"Coding standards and conventions are not necessary when working alone on small projects.","c":["False","True"],"a":0},
+  {"q":"Software development tools are only used by expert programmers.","c":["False","True"],"a":0},
+  {"q":"Coding conventions are strict rules that must always be followed without exception.","c":["True","False"],"a":1},
+  {"q":"Photoshop is a tool commonly used to help maintain coding standards automatically?","c":["False","True"],"a":0},
+  {"q":"What tool checks your code against coding standards and reports issues?","c":["File Explorer","Debugger","Linter (e.g., ESLint)","Compiler"],"a":2},
+  {"q":"A debugger is a tool that helps programmers step through code to identify errors.","c":["False","True"],"a":1},
+  {"q":"Which of the following is an example of a coding convention?","c":["Running unit tests on each commit","Writing a project README file","Always writing comments in uppercase letters","Using camelCase for variable names in JavaScript"],"a":3},
+  {"q":"A benefit of using software development tools is:","c":["Improved productivity and efficiency","More manual work for the programmer","Reduced collaboration among developers","Increased errors in code"],"a":0},
+  {"q":"What is the difference between coding standards and coding conventions?","c":["Standards apply only to beginners, conventions apply to experts","There is no difference","Standards are formal rules; conventions are common practices or style preferences","Standards are optional, conventions are mandatory"],"a":2},
+  {"q":"Using consistent naming conventions makes programs easier for others to read.","c":["False","True"],"a":1},
+  {"q":"Without development tools, programmers can still write code but may lose productivity and efficiency.","c":["False","True"],"a":1},
+  {"q":"A linter is a tool used to optimize program performance.","c":["False","True"],"a":0},
+  {"q":"What is the primary purpose of an IDE?","c":["To manage cloud deployments","To replace version control tools like Git","To compile code only","To provide a complete environment for writing, testing, and debugging programs"],"a":3},
+  {"q":"Breakpoints in an IDE are used for:","c":["Formatting code automatically","Improving code readability","Running code without compiling","Pausing program execution during debugging"],"a":3},
+  {"q":"If a developer wants to run and preview a web page instantly inside VS Code, which extension is best?","c":["Prettier","REST Client","Docker","Live Server"],"a":3},
+  {"q":"Extensions in VS Code can add features such as syntax highlighting, linting, or language support.","c":["True","False"],"a":0},
+  {"q":"Which of the following is NOT a feature of an Integrated Development Environment (IDE)?","c":["Version control system","Code editor","Debugger","File explorer"],"a":0},
+  {"q":"Debuggers allow developers to step through code line by line to find errors.","c":["True","False"],"a":0},
+  {"q":"The Prettier extension is mainly used for:","c":["Managing Git repositories","Running live servers","Code formatting","Debugging JavaScript"],"a":2},
+  {"q":"Which programming tool helps enforce coding standards automatically?","c":["Debugger","Compiler","Interpreter","Prettier"],"a":3},
+  {"q":"All IDEs come with built-in version control and API testing features.","c":["False","True"],"a":0},
+  {"q":"An IDE combines editing, debugging, and project management tools in one application.","c":["True","False"],"a":0},
+  {"q":"Which extension allows you to automatically check and fix JavaScript/TypeScript code style issues?","c":["Prettier","Docker","ESLint","GitLens"],"a":2},
+  {"q":"Which VS Code feature helps programmers by suggesting code completions?","c":["Debugger","Breakpoints","Snippets","IntelliSense"],"a":3},
+  {"q":"Which of these is NOT a common Git hosting service?","c":["GitLab","Stack Overflow","Bitbucket","GitHub"],"a":1},
+  {"q":"In Git, what does the command git status do?","c":["Displays the current state of the working directory and staging area","Pushes changes to the remote repository","Deletes the repository","Shows the list of all commits in history"],"a":0},
+  {"q":"The command git init is used to:","c":["Download a project from GitHub","Merge two branches","Start tracking changes in a new local repository","Undo the last commit"],"a":2},
+  {"q":"Which of the following best describes version control?","c":["A system for automatically compiling code","A programming language feature for managing memory","A debugging tool for detecting errors in code","A system for tracking changes to files and coordinating work among developers"],"a":3},
+  {"q":"A merge conflict happens when:","c":["GitHub is offline","The internet connection is lost during push","Two users make changes to the same line of a file in different branches","Two users delete the same file"],"a":2},
+  {"q":"Every commit in Git is identified by a unique hash.","c":["True","False"],"a":0},
+  {"q":"What does git log display?","c":["The history of commits in the repository","The current status of branches","The changes staged for the next commit","The list of files currently tracked"],"a":0},
+  {"q":"Which Git command creates a copy of a remote repository on your computer?","c":["git pull","git commit","git init","git clone"],"a":3},
+  {"q":"Merge conflicts must always be resolved manually by the developer.","c":["True","False"],"a":0},
+  {"q":"A remote repository is a version of the project hosted on a server, usually used for collaboration.","c":["True","False"],"a":0},
+  {"q":"git pull downloads and merges changes from a remote repository into the local branch.","c":["False","True"],"a":1},
+  {"q":"The staging area in Git is where files are prepared before being committed.","c":["False","True"],"a":1},
+  {"q":"What is the local history of changes in Git called?","c":["Branch","Repository","Commit","Clone"],"a":2},
+  {"q":"Once a commit is pushed to GitHub, it can never be modified or reverted.","c":["True","False"],"a":1},
+  {"q":"Which of the following is TRUE about a Git branch?","c":["It is used only for documentation purposes","It is a copy of a repository stored in another folder","It is the staging area before commits are finalized","It represents an independent line of development"],"a":3},
+  {"q":"The command git push origin main does what?","c":["Pushes local changes to the remote repository’s main branch","Creates a new branch called origin","Deletes the remote branch","Saves changes locally without uploading them"],"a":0},
+  {"q":"Git can only be used for programming projects; it cannot track changes in other file types.","c":["True","False"],"a":1},
+  {"q":"What is the purpose of a pull request in GitHub?","c":["To delete changes from the repository","To request permission to clone a repository","To suggest changes that can be reviewed and merged into a branch","To initialize a new Git project"],"a":2},
+  {"q":"A Git repository can only exist online; it cannot be created locally.","c":["True","False"],"a":1},
+  {"q":"Collaboration through GitHub is possible because:","c":["GitHub removes the need for commits","All developers work only on the same local machine","Git automatically prevents all conflicts","Changes can be pushed to a shared remote repository and merged"],"a":3},
+  {"q":"When testing a REST API, which HTTP method is used to create new data?","c":["GET","PUT","DELETE","POST"],"a":3},
+  {"q":"What does the 500 status code mean?","c":["Bad Request","Server Error","Timeout","Not Found"],"a":1},
+  {"q":"Which of the following is NOT an HTTP method?","c":["SEND","GET","POST","DELETE"],"a":0},
+  {"q":"What happens if you send invalid JSON in a POST request body?","c":["The response will still be successful","The request is ignored","The server automatically fixes it","The request will usually fail or return a 400 Bad Request"],"a":3},
+  {"q":"Which HTTP method is commonly used to retrieve data from an API?","c":["DELETE","PUT","GET","POST"],"a":2},
+  {"q":"Which of the following is NOT a functional test?","c":["Testing a login API endpoint returns the correct response","Measuring how fast the system responds under heavy load","Validating that a file upload works as expected","Checking if a shopping cart correctly updates its total"],"a":1},
+  {"q":"Which type of testing focuses on the interaction between multiple modules or components?","c":["Integration testing","Unit testing","Regression testing","Performance testing"],"a":0},
+  {"q":"Which of the following is a benefit of automated testing?","c":["Faster and repeatable test execution","Removes the need for documentation","Reduces the need for developers","Guarantees no bugs exist"],"a":0},
+  {"q":"What is the main purpose of software testing?","c":["To replace the need for code reviews","To reduce the size of the code","To prove that the software works perfectly","To identify bugs and ensure software meets requirements"],"a":3},
+  {"q":"Which type of testing validates the entire system end-to-end against requirements?","c":["System testing","Debugging","Unit testing","Functional testing"],"a":0},
+  {"q":"What is the main purpose of Postman?","c":["Debugging JavaScript errors","Writing and compiling Java code","Running and testing API requests","Designing user interfaces"],"a":2},
+  {"q":"The digital location where an API receives requests about its resources is called endpoints.","c":["True","False"],"a":0},
+  {"q":"What is the difference between PUT and PATCH requests?","c":["PATCH deletes the resource","PUT and PATCH are identical","PUT replaces the entire resource, PATCH updates only part of it","PUT updates part of a resource, PATCH replaces all of it"],"a":2},
+  {"q":"Integration testing is done to verify the system as a whole meets the requirements?","c":["False","True"],"a":0},
+  {"q":"What does an HTTP response code 200 OK mean?","c":["Request failed due to server error","Resource not found","Request was successful","Unauthorized access"],"a":2},
+  {"q":"The GET method is used to retrieve specific data from the API.","c":["False","True"],"a":0},
+  {"q":"Which type of testing focuses on testing individual components or functions of a program?","c":["Unit Testing","Acceptance Testing","Integration Testing","System Testing"],"a":0},
+  {"q":"What is software documentation?","c":["A collection of user passwords","A replacement for software testing","The practice of describing how software is built, used, and maintained","A list of programming languages used by a company"],"a":2},
+  {"q":"What is the main goal of a knowledge base?","c":["Replace all development processes","Record only software architecture diagrams","Track employee attendance","Support knowledge sharing and self-service"],"a":3},
+  {"q":"What should developers do when fixing bugs, according to the code-comment guidelines?","c":["Avoid documenting the fix","Rewrite all documentation from scratch","Remove all comments","Add comments when fixing bugs"],"a":3},
+  {"q":"What is a key purpose of system documentation?","c":["To support system maintenance, upgrades, and understanding","To advertise software products","To replace all troubleshooting","To prevent system upgrades"],"a":0},
+  {"q":"Which item is specifically associated with API documentation?","c":["Payroll records","Employee vacation schedules","Endpoint details","Office seating charts"],"a":2},
+  {"q":"Which type of documentation guides end-users on how to use software effectively?","c":["User documentation","Architectural documentation","Release notes","Process documentation"],"a":0},
+  {"q":"Which statement best describes knowledge transfer through documentation?","c":["It only records software prices","It hides design decisions from future developers","It shares insights among developers, maintainers, and stakeholders","It eliminates the need for maintenance"],"a":2},
+  {"q":"What does better code understanding enabled by documentation make more efficient?","c":["Debugging and adding features","Deleting all comments","Reducing the number of stakeholders","Buying hardware"],"a":0},
+  {"q":"What do release notes primarily communicate?","c":["Only programming assignments","Only user passwords","New features, updates, bug fixes, and improvements","Only system architecture"],"a":2},
+  {"q":"How does documentation support users?","c":["It provides clear guides and promotes self-service learning","It removes all software features","It requires users to contact support for every task","It prevents users from learning software features"],"a":0},
+  {"q":"What is the focus of architectural documentation?","c":["Detailed line-by-line code only","User billing information","System design, components, and data flow","Marketing slogans"],"a":2},
+  {"q":"What does process documentation outline?","c":["Only source code comments","Step-by-step workflows or Standard Operating Procedures (SOPs)","Only software pricing","Only API endpoints"],"a":1},
+  {"q":"How can software documentation support regulation and compliance?","c":["By ensuring software meets industry standards and legal requirements","By eliminating the need for standards","By limiting software to one user","By preventing all software updates"],"a":0},
+  {"q":"Which statement reflects a best practice for code comments?","c":["Comments should intentionally create confusion","Comments should not duplicate the code","Every line of code must have a comment","Comments should make unclear code acceptable"],"a":1},
+  {"q":"Which set of tools is named in the module as useful for collaborating on documentation?","c":["Only image-editing software","Only spreadsheets and calculators","Only presentation software","Markdown, Confluence, or Git"],"a":3},
+  {"q":"According to the module, when should comments explain code?","c":["Never","Only when documenting office rules","When the code is unidiomatic or its purpose needs clarification","Whenever the code is already perfectly obvious"],"a":2},
+  {"q":"What is one benefit of documentation for training and onboarding?","c":["It makes new team members understand project structure and logic more quickly","It prevents collaboration among team members","It replaces the software itself","It removes the need for any training"],"a":0},
+  {"q":"What should be included when copied code is used, according to the module's best practices?","c":["A link to the original source","A replacement programming language","Nothing, because the source is not relevant","Only the author's name without a source"],"a":0},
+  {"q":"Which statement describes technical documentation?","c":["It records only software release dates","It focuses only on company policies","It provides detailed explanations of how software works and covers development stages","It is limited to user videos"],"a":2},
+  {"q":"Which objective is explicitly stated for Module 5?","c":["Designing network hardware","Developing new programming languages","Producing clear and structured technical documentation","Replacing all written documentation with videos"],"a":2},
+  {"q":"Students should be able to apply TDD in:","c":["UI animation","Writing and testing simple code","Database backup","Web hosting"],"a":1},
+  {"q":"The module number is:","c":["7","6","5","4"],"a":1},
+  {"q":"The chapter is titled:","c":["Software Testing","Modern Software Design Techniques","Programming Basics","Computer Networks"],"a":1},
+  {"q":"Git uses a:","c":["Single-user architecture","Distributed architecture","Client-only architecture","Centralized architecture"],"a":1},
+  {"q":"Which version control system is most widely used today?","c":["Git","SVN","CVS","Mercurial"],"a":0},
+  {"q":"Git is described as:","c":["A mature, actively maintained open source project","Commercial software","A database","Cloud-only software"],"a":0},
+  {"q":"Version control systems help teams manage changes to:","c":["Source code","Operating systems","Networks","Hardware"],"a":0},
+  {"q":"The module expects students to use:","c":["Only documentation","IDEs, version control, and basic documentation","Only Git","Only IDEs"],"a":1},
+  {"q":"One objective of the module is to understand:","c":["TDD, DDD, and Clean Architecture principles","Networking","Only Java","Cybersecurity"],"a":0},
+  {"q":"Git does not depend on:","c":["Text editors","A centralized server","An internet connection","Repositories"],"a":1},
+  {"q":"Git is:","c":["Open source and free","Browser-only","Windows-only","Paid only"],"a":0},
+  {"q":"Git can work as:","c":["Only a server","Only a client","A standalone program, a client, or a server","A web browser"],"a":2},
+  {"q":"The objectives appear at the:","c":["Middle only","Beginning of the module","End of the module","Appendix"],"a":1},
+  {"q":"Linus Torvalds is famous for creating the:","c":["Windows","Java","GitHub","Linux kernel"],"a":3},
+  {"q":"What is the primary focus of version control?","c":["Tracking and managing changes to software code","Creating user interfaces","Compiling programs","Designing databases"],"a":0},
+  {"q":"Who originally developed Git?","c":["Linus Torvalds","Guido van Rossum","Bjarne Stroustrup","James Gosling"],"a":0},
+  {"q":"Git is known for being:","c":["Slow but reliable","Graphical only","Large and complex","Fast and efficient"],"a":3},
+  {"q":"Version control is also known as:","c":["Code review","Debugging","Refactoring","Source control"],"a":3},
+  {"q":"Git supports:","c":["Only private repositories","Only public repositories","No repositories","Public and private repository hosting"],"a":3},
+  {"q":"Git was originally developed in:","c":["1995","2000","2010","2005"],"a":3},
+  {"q":"It is the process of making a request from an API.","c":["Endpoint","API Key","Status Code","API Call"],"a":3},
+  {"q":"A development team is preparing to release a Student Grade Management System. Which of the following are valid reasons for conducting software testing before deployment?","c":["To improve software reliability and reduce the risk of incorrect student records.","To guarantee that the application will never encounter errors after deployment.","To verify that the application meets its specified requirements.","To eliminate the need for future software maintenance.","To identify defects that may cause incorrect grade calculations."],"a":[0,2,4]},
+  {"q":"A programmer is developing a Student Grade Management System. Which activities are appropriate examples of unit testing?","c":["Testing the complete workflow from logging in to generating a final grade report.","Testing an isolated function that determines whether a student passed or failed based on a given average.","Verifying that the application successfully transfers calculated grades to an external database.","Checking whether a grade-calculation function returns 90 when given 80, 90, and 100.","Testing an isolated function that calculates the average of three grades."],"a":[1,3,4]},
+  {"q":"A Student Grade Management System contains separate components for grade calculation, student records, and grade reporting. Which scenarios demonstrate integration testing?","c":["Checking whether the student-record component successfully saves information to the database.","Verifying that the grade-calculation component correctly sends the calculated average to the pass/fail component.","Testing a single average-calculation function independently using sample grades.","Checking whether the entire application satisfies all user requirements.","Verifying that the reporting component correctly retrieves calculated grades from the student-record component."],"a":[0,1,4]},
+  {"q":"A university requires its Student Grade Management System to allow teachers to enter grades, calculate averages, and display pass/fail results. Which activities are examples of functional testing?","c":["Verifying only that two internal functions exchange data correctly.","Examining only the internal source code to determine whether variable names follow coding conventions.","Verifying that a teacher can enter grades and receive the correct average and pass/fail result.","Testing whether a teacher can search for a student and view the correct grade report.","Checking whether the application rejects a grade of 150 because valid grades must be between 0 and 100."],"a":[2,3,4]},
+  {"q":"A programmer has developed a Student Grade Management System. Consider the following testing activities. Which statements correctly identify the type of testing being performed?","c":["Checking whether the grade-calculation component correctly communicates with the student-record component is an example of integration testing.","Checking whether a single function produces the expected result automatically proves that the entire application is free from errors.","Testing whether the complete application meets its requirements is classified exclusively as unit testing.","Testing the complete grade-entry and reporting process against requirements is an example of functional testing.","Testing the average-calculation function independently is an example of unit testing."],"a":[0,3,4]}
+];
+
+const CONFIG={
+  code:"CS0053",
+  title:"CS0053 Finals Reviewer",
+  subtitle:"Programming Tools & Techniques (F1\u2013F6, S1\u2013S2)",
+  description:"Deduplicated questions from Formative Assessments 1\u20136 and Summative Assessments 1\u20132."
+};
+const KEYS=["A","B","C","D","E","F","G","H","I"];
+const stage=document.getElementById("stage");
+let opts={set:"all",shuffleQ:true,shuffleC:true,autoAdvance:false},deck=[],at=0,autoTimer=null,hideNumbers=false;
+const pool=()=>opts.set==="all"?BANK.slice():BANK.filter(q=>q.s===+opts.set);
+function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildDeck(list){
+  const qs=opts.shuffleQ?shuffled(list):list.slice();
+  deck=qs.map(q=>({ref:q,order:opts.shuffleC?shuffled(q.c.map((_,i)=>i)):q.c.map((_,i)=>i),
+    picked:null,skipped:false,tempPicks:[]}));at=0}
+const isMulti=q=>Array.isArray(q.a);
+const isRightIdx=(q,i)=>isMulti(q)?q.a.includes(i):i===q.a;
+const sameSet=(a,b)=>a.length===b.length&&[...a].sort().every((v,i)=>v===[...b].sort()[i]);
+const isCorrectPick=(q,p)=>p===null?false:isMulti(q)?sameSet(p,q.a):isRightIdx(q,p);
+const answered=it=>it.picked!==null;
+const stateOf=it=>answered(it)?(isCorrectPick(it.ref,it.picked)?"ok":"no"):(it.skipped?"sk":"");
+const pendingIdx=()=>deck.map((_,i)=>i).filter(i=>!answered(deck[i]));
+function nextPending(f){for(let k=1;k<=deck.length;k++){const i=(f+k)%deck.length;if(!answered(deck[i]))return i}return -1}
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function formatQtext(t){return String(t).split("```").map((p,i)=>i%2?`<pre class="code">${esc(p.trim())}</pre>`:p.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("")).join("")}
+const qCompact=t=>esc(String(t).replace(/```([\s\S]*?)```/g,(m,c)=>" "+c.trim().replace(/\n+/g," ")+" ").replace(/\s+/g," ").trim());
+function correctLabel(q){
+  return isMulti(q)?q.a.map(i=>esc(q.c[i])).join(" &middot; "):esc(q.c[q.a])}
+const pickedLabel=d=>isMulti(d.ref)?d.picked.map(i=>esc(d.ref.c[i])).join(" &middot; "):esc(d.ref.c[d.picked]);
+
+function renderSetup(){
+  clearTimeout(autoTimer);
+  stage.innerHTML=`<div class="field"><p class="lede">${esc(CONFIG.title)} &middot; ${esc(CONFIG.subtitle)}</p><p class="hint">${esc(CONFIG.description)} ${BANK.length} question${BANK.length===1?"":"s"}.</p></div>
+  <div class="field"><p class="lede">Shuffling</p>
+  <label class="switch"><input type="checkbox" id="sq" ${opts.shuffleQ?"checked":""}><span>Shuffle the questions<small>New order every run, so you don't memorize positions.</small></span></label>
+  <label class="switch"><input type="checkbox" id="sc" ${opts.shuffleC?"checked":""}><span>Shuffle the choices<small>Stops you from remembering "the third one".</small></span></label>
+  <label class="switch"><input type="checkbox" id="auto" ${opts.autoAdvance?"checked":""}><span>Move on after a correct answer<small>Waits briefly so you can see the result. Wrong answers stay on screen.</small></span></label></div>
+  <div class="btnrow"><button class="btn" id="go" ${BANK.length?"":"disabled"}>Start reviewing</button></div>${BANK.length?"":'<p class="pending">Add questions to BANK to begin.</p>'}`;
+  stage.querySelector("#sq").addEventListener("change",e=>opts.shuffleQ=e.target.checked);
+  stage.querySelector("#sc").addEventListener("change",e=>opts.shuffleC=e.target.checked);
+  stage.querySelector("#auto").addEventListener("change",e=>opts.autoAdvance=e.target.checked);
+  stage.querySelector("#go").addEventListener("click",()=>{buildDeck(pool());renderQuestion()});
+}
+
+function afterAnswer(){
+  const sk=stage.querySelector("#skip");if(sk)sk.remove();
+  const n=stage.querySelector("#next");n.textContent=(at===deck.length-1&&pendingIdx().length===0)?"See your score":"Next \u25B6";
+  n.focus();
+}
+
+function renderQuestion(){
+  clearTimeout(autoTimer);
+  const it=deck[at],q=it.ref,done=answered(it);
+  const right=deck.filter(d=>stateOf(d)==="ok").length,pend=pendingIdx().length;
+  const meter=deck.map((d,i)=>`<i class="${i===at?"now":stateOf(d)}"></i>`).join("");
+  const jumps=deck.map((d,i)=>`<button class="jump ${stateOf(d)} ${i===at?"now":""}" type="button" data-i="${i}" aria-label="Go to question ${i+1}">${i+1}</button>`).join("");
+  const answeredCount=deck.filter(answered).length,pct=answeredCount?Math.round(right/answeredCount*100):0;
+  stage.innerHTML=`<div class="qhead"><span>Question ${at+1} / ${deck.length}</span><span>${right} correct &middot; ${answeredCount} answered</span></div>
+  <div class="review-layout"><aside class="number-side"><button class="header-btn number-toggle" id="numbers-toggle" type="button" aria-pressed="${hideNumbers}">${hideNumbers?"Show numbers":"Hide numbers"}</button>${hideNumbers?`<div class="numbers-hidden"><strong>${pct}%</strong><div class="percentage-track"><i style="width:${pct}%"></i></div><small>correct so far</small></div>`:`<div class="grid" id="grid">${jumps}<div class="legend"><s><b style="background:var(--right)"></b>correct</s><s><b style="background:var(--wrong)"></b>wrong</s><s><b style="background:var(--skip)"></b>skipped</s><s><b style="background:var(--rule)"></b>not seen</s></div></div>`}</aside><div class="answer-side">
+  <h2 class="qtext">${formatQtext(q.q)}${isMulti(q)?`<span class="multinote">choose ${q.a.length}</span>`:""}</h2>
+${q.img ? `<div class="qimg" style="margin:0 0 .8rem;text-align:center"><img src="${esc(q.img)}" alt="Exhibit" style="max-width:100%;max-height:180px;object-fit:contain;border-radius:5px;border:1px solid var(--rule);"></div>` : ""}
+  <div class="choices">${it.order.map((orig,pos)=>{const pk=!done&&isMulti(q)&&it.tempPicks.includes(orig);
+    return `<button class="choice${pk?" picked":""}" type="button" data-orig="${orig}" ${done?"disabled":""} ${isMulti(q)?`aria-pressed="${pk}"`:""}><span class="key">${KEYS[pos]}</span><span class="txt">${esc(q.c[orig])}</span></button>`}).join("")}</div>
+  ${(!done&&isMulti(q))?`<div class="btnrow"><button class="btn sm" id="submitMulti" ${it.tempPicks.length!==q.a.length?"disabled":""}>Submit answer</button><span class="pending">${it.tempPicks.length} of ${q.a.length} selected</span></div>`:""}
+  <div class="verdict" id="verdict"></div>
+  <div class="nav"><button class="btn quiet sm" id="prev" ${at===0?"disabled":""}>&#9664; Previous</button>${done?"":`<button class="btn quiet sm" id="skip">Skip for now</button>`}<span class="spacer"></span><button class="btn sm" id="next">Next &#9654;</button><button class="btn ghost sm" id="finish">Finish &amp; score</button>${pend?`<span class="pending" style="width:100%">${pend} question${pend>1?"s":""} still unanswered</span>`:""}</div></div></div>`;
+  stage.querySelector("#numbers-toggle").addEventListener("click",()=>{hideNumbers=!hideNumbers;renderQuestion()});
+  const g=stage.querySelector("#grid"),nw=g&&g.querySelector(".jump.now");
+  if(nw&&g.scrollHeight>g.clientHeight+2)g.scrollTop=nw.offsetTop-(g.clientHeight-nw.offsetHeight)/2;
+  stage.querySelectorAll(".jump").forEach(b=>b.addEventListener("click",()=>{at=+b.dataset.i;renderQuestion();toTop()}));
+  stage.querySelector("#prev").addEventListener("click",()=>{if(at>0){at--;renderQuestion();toTop()}});
+  const sk=stage.querySelector("#skip");if(sk)sk.addEventListener("click",()=>{deck[at].skipped=true;goNext()});
+  stage.querySelector("#next").addEventListener("click",goNext);
+  stage.querySelector("#finish").addEventListener("click",renderScore);
+  if(done)reveal(false);
+  else{stage.querySelectorAll(".choice").forEach(b=>{const o=+b.dataset.orig;b.addEventListener("click",()=>isMulti(q)?toggleChoice(o):answer(o))});
+    const sm=stage.querySelector("#submitMulti");if(sm)sm.addEventListener("click",submitMulti)}
+}
+function toggleChoice(o){const it=deck[at],q=it.ref,i=it.tempPicks.indexOf(o);if(i>-1)it.tempPicks.splice(i,1);else if(it.tempPicks.length<q.a.length)it.tempPicks.push(o);renderQuestion()}
+function submitMulti(){const it=deck[at],q=it.ref;if(it.tempPicks.length!==q.a.length)return;it.picked=it.tempPicks.slice();it.skipped=false;reveal(true)}
+function toTop(){if(stage.getBoundingClientRect().top<0)stage.scrollIntoView({block:"start"})}
+function goNext(){if(at<deck.length-1){at++;renderQuestion();toTop();return}const np=nextPending(at);if(np>-1){at=np;renderQuestion();toTop()}else renderScore()}
+function reveal(fresh){
+  const it=deck[at],q=it.ref,ok=isCorrectPick(q,it.picked);
+  stage.querySelectorAll(".choice").forEach(b=>{const o=+b.dataset.orig;b.disabled=true;
+    const was=isMulti(q)?it.picked.includes(o):o===it.picked;
+    if(isRightIdx(q,o)){b.classList.add("right");b.insertAdjacentHTML("beforeend",`<span class="mark">correct</span>`)}
+    else if(was){b.classList.add("wrong");b.insertAdjacentHTML("beforeend",`<span class="mark">your answer</span>`)}
+    else b.classList.add("dim")});
+  const v=stage.querySelector("#verdict");v.className="verdict show "+(ok?"hit":"miss");
+  v.innerHTML=ok?`<b>Correct.</b>`:`<b>Not quite.</b><p>The answer is ${correctLabel(q)}.</p>`;
+  if(fresh){
+    afterAnswer();
+    if(ok&&opts.autoAdvance){
+      const current=at;
+      autoTimer=setTimeout(()=>{if(at===current&&document.getElementById("next"))goNext()},850);
+    }
+  }
+}
+function answer(o){const it=deck[at];if(answered(it))return;it.picked=o;it.skipped=false;reveal(true)}
+
+function reviewItem(d){
+  const q=d.ref,ok=answered(d)&&isCorrectPick(q,d.picked);
+  let body=ok?`<p class="ok">Correct: ${correctLabel(q)}</p>`:(answered(d)?`<p class="yours">You chose: ${pickedLabel(d)}</p>`:`<p class="none">Left unanswered</p>`);
+  if(!ok)body+=`<p class="truth">Answer: ${correctLabel(q)}</p>`;
+  return `<div class="miss ${ok?"hit":(answered(d)?"":"unans")}"><p>${qCompact(q.q)}</p>${body}</div>`;
+}
+function renderScore(){
+  clearTimeout(autoTimer);
+  const done=deck.filter(answered),right=done.filter(d=>isCorrectPick(d.ref,d.picked)).length;
+  const misses=done.filter(d=>!isCorrectPick(d.ref,d.picked)),unans=deck.filter(d=>!answered(d));
+  const pct=deck.length?Math.round(right/deck.length*100):0;
+  const line=unans.length?`Scored out of all ${deck.length} questions \u2014 ${unans.length} left unanswered count as missed.`:pct===100?"Clean run. Shuffle it and see if it holds.":pct>=80?"Solid. Run the missed ones until they're automatic.":pct>=60?"Getting there. The retry below drills only what you missed.":"Worth another pass. Retry the misses first, then the full set.";
+  const redo=[...misses.map(d=>d.ref),...unans.map(d=>d.ref)];
+  stage.innerHTML=`<p class="score"><b>${right}/${deck.length}</b><span>${pct}% correct</span></p>
+  <p class="scoreline">${line}</p>
+  <div class="btnrow"><button class="btn" id="again">Repeat this set</button>${unans.length?`<button class="btn ghost" id="back">Go back and answer ${unans.length}</button>`:""}${redo.length?`<button class="btn ghost" id="redo">Drill the ${redo.length} missed</button>`:""}<button class="btn quiet" id="home">Change settings</button></div>
+  <div class="review"><h2>All ${deck.length} questions \u2014 ${right} correct, ${redo.length} to review</h2>${[...misses,...unans,...done.filter(d=>isCorrectPick(d.ref,d.picked))].map(reviewItem).join("")}</div>`;
+  stage.querySelector("#again").addEventListener("click",()=>{buildDeck(deck.map(d=>d.ref));renderQuestion()});
+  stage.querySelector("#home").addEventListener("click",renderSetup);
+  const bk=stage.querySelector("#back");if(bk)bk.addEventListener("click",()=>{at=pendingIdx()[0];renderQuestion()});
+  const rd=stage.querySelector("#redo");if(rd)rd.addEventListener("click",()=>{buildDeck(redo);renderQuestion()});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.target&&["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+  if(e.key==="?"||e.key.toLowerCase()==="d"){
+    e.preventDefault();
+    (e.key==="?"?document.getElementById("help-toggle"):document.getElementById("theme-toggle")).click();
+    return;
+  }
+  if(!deck.length||!document.getElementById("next"))return;
+  const it=deck[at],btns=[...document.querySelectorAll(".choice")];
+  if(e.key.toLowerCase()==="f"){e.preventDefault();document.getElementById("finish").click();return}
+  if(e.key==="ArrowLeft"||e.key.toLowerCase()==="p"){const p=document.getElementById("prev");if(p&&!p.disabled){e.preventDefault();p.click()}return}
+  if(e.key==="Enter"){const sm=document.getElementById("submitMulti");if(sm&&!sm.disabled){e.preventDefault();sm.click();return}}
+  if(e.key==="ArrowRight"||e.key==="Enter"||e.key.toLowerCase()==="n"){const n=document.getElementById("next");if(n){e.preventDefault();n.click()}return}
+  if(e.key.toLowerCase()==="s"){const s=document.getElementById("skip");if(s){e.preventDefault();s.click()}return}
+  if(answered(it)||!btns.length)return;
+  let i=/^[1-9]$/.test(e.key)?+e.key-1:KEYS.indexOf(e.key.toUpperCase());
+  if(i>-1&&btns[i]){e.preventDefault();btns[i].click()}
+});
+function applyTheme(theme){
+  document.documentElement.dataset.theme=theme;
+  const button=document.getElementById("theme-toggle");
+  button.textContent=theme==="dark"?"Light mode":"Dark mode";
+  button.setAttribute("aria-label",`Switch to ${theme==="dark"?"light":"dark"} mode`);
+}
+const savedTheme=(()=>{try{return localStorage.getItem("reviewer-theme")}catch{return null}})();
+applyTheme(savedTheme==="dark"?"dark":"light");
+document.getElementById("theme-toggle").addEventListener("click",()=>{
+  const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  applyTheme(theme);
+  try{localStorage.setItem("reviewer-theme",theme)}catch{}
+});
+document.getElementById("help-toggle").addEventListener("click",()=>{
+  const help=document.getElementById("shortcut-help"),show=help.hidden;
+  help.hidden=!show;
+  document.getElementById("help-toggle").setAttribute("aria-expanded",String(show));
+});
+document.title=CONFIG.title;
+document.getElementById("subject-code").textContent=CONFIG.code;
+document.getElementById("subject-title").textContent=CONFIG.title;
+document.getElementById("subject-subtitle").textContent=CONFIG.subtitle;
+document.getElementById("question-count").textContent=`${BANK.length} question${BANK.length===1?"":"s"}, all multiple choice.`;
+renderSetup();
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>
