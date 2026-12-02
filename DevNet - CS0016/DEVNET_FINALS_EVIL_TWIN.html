@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subject Reviewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf1;--surface:#fff;--surface-sunk:#f3f6f9;--ink:#19222e;--ink-soft:#5a6875;--rule:#d3dae1;--accent:#1d5b8f;--right:#136b45;--right-bg:#e2f3ea;--wrong:#a32a1f;--wrong-bg:#fbe8e5;--skip:#8a6a17;--skip-bg:#fbf1da;--shadow:0 1px 0 rgba(25,34,46,.06),0 10px 24px -18px rgba(25,34,46,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a21;--surface:#1d242d;--surface-sunk:#232b35;--ink:#e6ebf0;--ink-soft:#9aa7b4;--rule:#313b47;--accent:#6fb0e6;--right:#5cc994;--right-bg:#17352a;--wrong:#f09489;--wrong-bg:#3a1f1c;--skip:#e0bd6a;--skip-bg:#332a15;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 24px -18px rgba(0,0,0,.8)}}
+:root[data-theme="dark"]{--bg:#151a21;--surface:#1d242d;--surface-sunk:#232b35;--ink:#e6ebf0;--ink-soft:#9aa7b4;--rule:#313b47;--accent:#6fb0e6;--right:#5cc994;--right-bg:#17352a;--wrong:#f09489;--wrong-bg:#3a1f1c;--skip:#e0bd6a;--skip-bg:#332a15;--shadow:0 1px 0 rgba(0,0,0,.3),0 10px 24px -18px rgba(0,0,0,.8)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:clamp(16px,4vw,44px) clamp(12px,4vw,24px) 72px}
+.wrap{max-width:660px;margin:0 auto}
+.masthead{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.masthead .code{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:var(--accent);border:1px solid var(--rule);border-radius:3px;padding:.15rem .4rem;background:var(--surface)}
+.masthead h1{font-size:1.15rem;font-weight:600;margin:0;letter-spacing:-.01em}
+.masthead p{margin:0;color:var(--ink-soft);font-size:.85rem}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:6px;box-shadow:var(--shadow);padding:clamp(18px,4vw,28px)}
+.field{margin-bottom:1.5rem}.field>.lede{font-size:.9rem;font-weight:600;margin:0 0 .15rem}.field>.hint{font-size:.82rem;color:var(--ink-soft);margin:0 0 .7rem}
+.segs{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg{flex:1 1 150px;text-align:left;cursor:pointer;background:var(--surface-sunk);border:1px solid var(--rule);border-radius:5px;padding:.6rem .7rem;color:var(--ink);font:inherit;font-size:.88rem;transition:border-color .15s,background .15s}
+.seg .n{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--ink-soft);margin-top:.15rem}
+.seg[aria-pressed="true"]{border-color:var(--accent);background:var(--surface);box-shadow:inset 0 0 0 1px var(--accent)}.seg[aria-pressed="true"] .n{color:var(--accent)}
+.switch{display:flex;align-items:flex-start;gap:.65rem;padding:.55rem 0;cursor:pointer}.switch input{margin:.25rem 0 0;width:1.05rem;height:1.05rem;accent-color:var(--accent);flex:none}.switch span{font-size:.9rem}.switch small{display:block;color:var(--ink-soft);font-size:.8rem}
+.btn{font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;border-radius:5px;padding:.65rem 1.15rem;border:1px solid var(--accent);background:var(--accent);color:#fff;transition:filter .15s}
+.btn:hover:not(:disabled){filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--accent)}.btn.quiet{background:transparent;color:var(--ink-soft);border-color:var(--rule)}.btn:disabled{opacity:.4;cursor:default}.btn.sm{font-size:.85rem;padding:.5rem .8rem}
+.btnrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.4rem}
+.meter{display:flex;gap:3px;margin-bottom:1.1rem}.meter i{flex:1;height:4px;border-radius:2px;background:var(--rule)}.meter i.ok{background:var(--right)}.meter i.no{background:var(--wrong)}.meter i.sk{background:var(--skip)}.meter i.now{background:var(--accent);height:6px;margin-top:-1px}
+.qhead{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.4rem,1fr));gap:.3rem;padding:.8rem;margin-bottom:1.1rem;background:var(--surface-sunk);border:1px solid var(--rule);border-radius:5px}
+.jump{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:500;cursor:pointer;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--ink-soft);padding:.4rem 0;transition:.12s}
+.jump:hover{border-color:var(--accent);color:var(--accent)}.jump.ok{background:var(--right-bg);border-color:var(--right);color:var(--right)}.jump.no{background:var(--wrong-bg);border-color:var(--wrong);color:var(--wrong)}.jump.sk{background:var(--skip-bg);border-color:var(--skip);color:var(--skip)}.jump.now{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.75rem;font-size:.74rem;color:var(--ink-soft);font-family:"IBM Plex Mono",monospace;margin-top:.2rem}.legend s{text-decoration:none;display:inline-flex;align-items:center;gap:.3rem}.legend b{width:.55rem;height:.55rem;border-radius:2px;display:inline-block}
+.qtext{font-size:1.06rem;font-weight:500;margin:0 0 1.1rem;line-height:1.45}.qtext p{margin:0 0 .6rem}.qtext p:last-child{margin-bottom:0}
+.qtext pre.code{background:var(--surface-sunk);border:1px solid var(--rule);border-radius:5px;padding:.7rem .8rem;margin:.3rem 0 .8rem;font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:400;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+.multinote{display:inline-block;margin-left:.5rem;font-family:"IBM Plex Mono",monospace;font-size:.7rem;font-weight:600;color:var(--accent);background:var(--surface-sunk);border:1px solid var(--rule);border-radius:3px;padding:.1rem .4rem;vertical-align:middle}
+.choices{display:flex;flex-direction:column;gap:.45rem}
+.choice{display:flex;gap:.7rem;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:.95rem;color:var(--ink);cursor:pointer;background:var(--surface-sunk);border:1px solid var(--rule);border-radius:5px;padding:.7rem .8rem;transition:border-color .12s,background .12s}
+.choice:hover:not(:disabled){border-color:var(--accent)}.choice:disabled{cursor:default}
+.choice .key{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:600;color:var(--ink-soft);flex:none;width:1.2rem;padding-top:.1rem}
+.choice .mark{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:600;flex:none;padding-top:.1rem}
+.choice.picked{border-color:var(--accent);background:var(--surface);box-shadow:inset 0 0 0 1px var(--accent)}.choice.picked .key{color:var(--accent)}
+.choice.right{background:var(--right-bg);border-color:var(--right);color:var(--right)}.choice.right .key{color:var(--right)}
+.choice.wrong{background:var(--wrong-bg);border-color:var(--wrong);color:var(--wrong)}.choice.wrong .key{color:var(--wrong)}.choice.dim{opacity:.5}
+.btn:focus-visible,.seg:focus-visible,.choice:focus-visible,.jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.verdict{margin-top:1rem;font-size:.9rem;display:none}.verdict.show{display:block}.verdict b{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.02em}.verdict.hit b{color:var(--right)}.verdict.miss b{color:var(--wrong)}.verdict p{margin:.2rem 0 0;color:var(--ink-soft)}
+.nav{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:1.3rem;border-top:1px solid var(--rule);padding-top:1rem}.nav .spacer{flex:1}
+.pending{font-size:.78rem;color:var(--skip);font-family:"IBM Plex Mono",monospace}
+.score{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .3rem}.score b{font-family:"IBM Plex Mono",monospace;font-size:3rem;font-weight:600;line-height:1;letter-spacing:-.03em}.score span{color:var(--ink-soft);font-size:.9rem}
+.scoreline{color:var(--ink-soft);font-size:.9rem;margin:0 0 1.4rem}
+.review{border-top:1px solid var(--rule);margin-top:1.4rem;padding-top:1rem}.review h2{font-size:.85rem;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink-soft);margin:0 0 .8rem}
+.miss{border-left:2px solid var(--wrong);padding:.1rem 0 .1rem .7rem;margin-bottom:1rem}.miss.unans{border-color:var(--skip)}.miss p{margin:0;font-size:.92rem}.miss .yours{color:var(--wrong);font-size:.85rem;margin-top:.25rem}.miss .none{color:var(--skip);font-size:.85rem;margin-top:.25rem}.miss .truth{color:var(--right);font-size:.85rem}.miss.hit{border-color:var(--right)}.miss .ok{color:var(--right);font-size:.85rem;margin-top:.25rem}
+.foot{margin-top:1.2rem;font-size:.78rem;color:var(--ink-soft);text-align:center}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{padding-left:max(clamp(12px,4vw,24px),env(safe-area-inset-left,0px));padding-right:max(clamp(12px,4vw,24px),env(safe-area-inset-right,0px))}
+.grid{position:relative}
+.choice{min-height:2.75rem;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.jump{touch-action:manipulation}
+@media (pointer:coarse){.btn{min-height:2.6rem}.jump{min-height:2.2rem}}
+@media (max-width:480px){.grid{grid-template-columns:repeat(auto-fill,minmax(2rem,1fr));gap:.25rem;padding:.6rem}.jump{font-size:.75rem;padding:.35rem 0}.nav .btn{flex:1 1 auto}.legend{gap:.5rem}.qhead{flex-wrap:wrap;gap:.2rem 1rem}}
+@media (orientation:landscape) and (max-height:520px){body{padding-top:12px;padding-bottom:40px}.wrap{max-width:860px}.masthead{margin-bottom:.7rem}.panel{padding:14px 18px}.meter{margin-bottom:.7rem}.qhead{margin-bottom:.7rem}.grid{max-height:5.4rem;overflow-y:auto;overscroll-behavior:contain;padding:.5rem;margin-bottom:.8rem}.qtext{font-size:1rem;margin-bottom:.8rem}.choice{padding:.5rem .7rem}.nav{margin-top:1rem;padding-top:.8rem}.score b{font-size:2.4rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.head-spacer{flex:1}.header-btn{font:inherit;font-size:.78rem;color:var(--accent);background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:.3rem .5rem;cursor:pointer}.header-btn:hover{border-color:var(--accent)}.header-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.shortcut-help{max-width:660px;margin:-.6rem auto 1rem;padding:.7rem .9rem;border:1px solid var(--rule);border-radius:5px;background:var(--surface);font-size:.78rem;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:.35rem 1rem}.shortcut-help[hidden]{display:none}.shortcut-help strong{color:var(--ink);width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead"><span class="code" id="subject-code"></span><h1 id="subject-title"></h1><p id="subject-subtitle"></p><span class="head-spacer"></span><button class="header-btn" id="help-toggle" type="button" aria-expanded="false" aria-controls="shortcut-help" title="Keyboard shortcuts (?)">Shortcuts ?</button><button class="header-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">Dark mode</button></header>
+  <div class="shortcut-help" id="shortcut-help" hidden><strong>Keyboard shortcuts</strong><span>A–I or 1–9: choose an answer</span><span>← / P: previous</span><span>→ / N / Enter: next</span><span>S: skip</span><span>F: finish and score</span><span>?: show or hide shortcuts</span><span>D: toggle dark mode</span></div>
+  <main id="stage" class="panel"></main>
+  <p class="foot" id="question-count"></p>
+  <p class="foot">If you'd like to study this material offline, <a href="#" onclick="downloadFile('https://raw.githubusercontent.com/akiiresu/reviewers-compilation/refs/heads/main/Networks%20%26%20Communication%20-%20CS0016/Module%201-2%20Reviewer%20v1.0.2.html','CS0016_M1-2_Reviewer.html')">download it here.</a></p>
+  <button id="back-btn" onclick="window.location.href='../index.html'">Back</button>
+</div>
+<script>
+// Add validated questions here. See REVIEWER_TEMPLATE.md for the format.
+const BANK=[
+  // Question 1
+  {
+    "q": "A network engineer is working on a bash script in order to automate some mundane tasks needed by the department. Why would the engineer add a she-bang (#!) to the top of the script as shown:\n\n```bash\n#!/bin/bash\n```",
+    "c": [
+      "The script file has specific commands that are preceded by the exclamation mark (!) and should not be executed.",
+      "The script file has specific commands that are preceded by the pound sign (#) and should not be executed.",
+      "The commands within the script file are to have the output stored in the /bin/bash directory.",
+      "The script file has commands that need to be run in the bash shell."
+    ],
+    "a": 3
+  },
+  // Question 2
+  {
+    "q": "An international manufacturing company is implementing an industrial internet of things plant infrastructure. The design requires that computing resources are located as close to the user as possible. Which cloud model is suitable for this situation?",
+    "c": [
+      "public",
+      "edge",
+      "private",
+      "hybrid"
+    ],
+    "a": 1
+  },
+  // Question 3
+  {
+    "q": "What are three tools used by developers for scanning code to check for well-known security issues? (Choose three.)",
+    "c": [
+      "Viptela",
+      "Brakeman",
+      "VisualCodeGrepper",
+      "Docker",
+      "Bandit",
+      "VIRL"
+    ],
+    "a": [
+      1,
+      2,
+      4
+    ]
+  },
+  // Question 4
+  {
+    "q": "A network engineer is configuring a Jenkins job and finishing with the following script in order to trigger the build:\n\n```groovy\nnode {\n    stage('Preparation') {\n          catchError(buildResult: 'SUCCESS') {\n              sh 'docker stop samplerunning'\n              sh 'docker rm samplerunning'\n          }\n    }\n    stage('Build') {\n          build 'BuildAppJob'\n    }\n    stage('Results') {\n          build 'TestAppJob'\n    }\n}\n```\n\nAfter saving the job, what should the engineer do next?",
+    "c": [
+      "Test the script in Docker.",
+      "Run the job.",
+      "Open the Recent Changes option to verify the results of the job.",
+      "Manually run the samplerunning container."
+    ],
+    "a": 1
+  },
+  // Question 5
+  {
+    "q": "What are three ways to mitigate SQL injection threats? (Choose three.)",
+    "c": [
+      "stored procedures configured with the \"db_owner\" rights set as default",
+      "stateless packet-filtering firewalls",
+      "dynamic queries",
+      "database firewalls",
+      "whitelist input validation",
+      "parameterized database queries"
+    ],
+    "a": [
+      3,
+      4,
+      5
+    ]
+  },
+  // Question 6
+  {
+    "q": "What is the purpose of adding salt to the password hashing process?",
+    "c": [
+      "to decrease password complexity",
+      "to increase the length of a password",
+      "to make hashed passwords deterministic",
+      "to create a unique hash for every password"
+    ],
+    "a": 3
+  },
+  // Question 7.1
+  {
+    "q": "Match the CI/CD software development philosophy with a description. The application development process is performed in short sprints so that enough code is always in a deployable state.",
+    "c": [
+      "continuous delivery",
+      "continuous deployment",
+      "continuous integration"
+    ],
+    "a": 0
+  },
+  // Question 7.2
+  {
+    "q": "Match the CI/CD software development philosophy with a description. The changes from all developers are continually merged with the main branch of the existing application.",
+    "c": [
+      "continuous delivery",
+      "continuous deployment",
+      "continuous integration"
+    ],
+    "a": 2
+  },
+  // Question 7.3
+  {
+    "q": "Match the CI/CD software development philosophy with a description. Once changes are tested and integrated with the main branch they are tested again and then deployed to production.",
+    "c": [
+      "continuous delivery",
+      "continuous deployment",
+      "continuous integration"
+    ],
+    "a": 1
+  },
+  // Question 8
+  {
+    "q": "What is an operational characteristic of the local version control system?",
+    "c": [
+      "It locks a file once it is checked out by a user to prevent modification by others.",
+      "It pushes a working copy of a file to a main repository after individuals have made changes.",
+      "It allows multiple individuals to edit a working copy of a file at the same time.",
+      "It stores a delta of two versions of a file as opposed to the file itself."
+    ],
+    "a": 3
+  },
+  // Question 9
+  {
+    "q": "An organization is using the Waterfall methodology for a software development project. In what order are the SDLC phases completed when using this method?",
+    "c": [
+      "requirements and analysis, design, testing, implementation, deployment, maintenance",
+      "requirements and analysis, design, implementation, testing, deployment, maintenance",
+      "requirements and analysis, design, implementation, deployment, testing, maintenance",
+      "requirements and analysis, design, deployment, testing, implementation, maintenance"
+    ],
+    "a": 1
+  },
+  // Question 10
+  {
+    "q": "In which phase of the SDLC process does the product development team gather feedback from the potential customer on the desired features for the new software?",
+    "c": [
+      "design",
+      "deployment",
+      "implementation",
+      "requirements and analysis"
+    ],
+    "a": 3
+  },
+  // Question 11
+  {
+    "q": "Which Git command is used to get an initial copy on an existing Git repository for the first time?",
+    "c": [
+      "`git add`",
+      "`git copy`",
+      "`git clone`",
+      "`git repo`"
+    ],
+    "a": 2
+  },
+  // Question 12
+  {
+    "q": "Refer to the exhibit. Which message format is being used?\n\n```json\n{\n    \"edit-config\": {\n        \"default-operation\": \"merge\",\n        \"test-operation\": \"set\",\n        \"some-integers\": [2, 3, 5, 7, 9],\n        \"a-boolean\": true,\n        \"more-numbers\": [2.25E+2, -1.0735],\n    }\n}\n```\n\n> Source note: The trailing comma after `more-numbers` is present in the exhibit. It is preserved here, although strict JSON does not allow it.",
+    "c": [
+      "JSON",
+      "HTML",
+      "YAML",
+      "XML"
+    ],
+    "a": 0
+  },
+  // Question 13
+  {
+    "q": "A student is learning Python using the interactive interpreter mode. The student issues these commands:\n\n```pycon\n>>> class Url():\n...     def __init__(self, host, prot):\n...         self.host = host\n...         self.prot = prot\n...         self.url = self.prot + \"://\" + self.hos\n...\n>>>\n```\n\n> Source note: The last code line is clipped at the right edge of the PDF after `self.hos`; the visible text is preserved.\n\nWhich type of Python structure is created?",
+    "c": [
+      "a method",
+      "a class",
+      "a function",
+      "a module"
+    ],
+    "a": 1
+  },
+  // Question 14.1
+  {
+    "q": "Match the Git stage with a description. Contains the file copies that can be modified and are only visible to the user of the client.",
+    "c": [
+      "repository",
+      "working directory",
+      "staging area"
+    ],
+    "a": 1
+  },
+  // Question 14.2
+  {
+    "q": "Match the Git stage with a description. Holds metadata such as files, commits, and logs.",
+    "c": [
+      "repository",
+      "working directory",
+      "staging area"
+    ],
+    "a": 0
+  },
+  // Question 14.3
+  {
+    "q": "Match the Git stage with a description. An index file located in the `.git` directory.",
+    "c": [
+      "repository",
+      "working directory",
+      "staging area"
+    ],
+    "a": 2
+  },
+  // Question 15
+  {
+    "q": "How does YAML maintain data-structure hierarchy?",
+    "c": [
+      "braces",
+      "brackets",
+      "parenthesis",
+      "indentation"
+    ],
+    "a": 3
+  },
+  // Question 16
+  {
+    "q": "Which SDLC phase concludes with a high quality, bug-free, working piece of software that is ready for production?",
+    "c": [
+      "design",
+      "deployment",
+      "implementation",
+      "testing"
+    ],
+    "a": 3
+  },
+  // Question 17.1
+  {
+    "q": "Match the SDLC phase with its description. Design documentation is used to develop the code.\n\n> Unmatched source description: \"Code is installed into the testing environment.\" The exhibit supplies no matching phase for this description; the only available choices are implementation, deployment, and maintenance. The three supplied matches are split into Questions 17.1-17.3.",
+    "c": [
+      "implementation",
+      "deployment",
+      "maintenance"
+    ],
+    "a": 0
+  },
+  // Question 17.2
+  {
+    "q": "Match the SDLC phase with its description. Software is installed into the production environment.",
+    "c": [
+      "implementation",
+      "deployment",
+      "maintenance"
+    ],
+    "a": 1
+  },
+  // Question 17.3
+  {
+    "q": "Match the SDLC phase with its description. The development team provides support for customers and works on software improvements.",
+    "c": [
+      "implementation",
+      "deployment",
+      "maintenance"
+    ],
+    "a": 2
+  },
+  // Question 18
+  {
+    "q": "Which terminal command can be used to print the Python version number installed on a system?",
+    "c": [
+      "`python -h`",
+      "`python -i`",
+      "`python -V`",
+      "`which python`"
+    ],
+    "a": 2
+  },
+  // Question 19
+  {
+    "q": "What are three platforms that the Firepower Management Center can run on in the overall architecture of a large enterprise? (Choose three.)",
+    "c": [
+      "on every router",
+      "on a wide range of Cisco devices",
+      "in the Secure Operations Center (SOC)",
+      "on VMWare VSphere",
+      "in an availability zone",
+      "on Amazon Web Services (AWS)"
+    ],
+    "a": [
+      1,
+      3,
+      5
+    ]
+  },
+  // Question 20
+  {
+    "q": "Which two types of APIs are supported by Cisco Finesse? (Choose two.)",
+    "c": [
+      "AXL",
+      "REST",
+      "JavaScript",
+      "SOAP",
+      "Python SDK"
+    ],
+    "a": [
+      1,
+      2
+    ]
+  },
+  // Question 21
+  {
+    "q": "An engineer is learning how to enable RESTful API access for the Cisco Meraki Dashboard. What is the first step that must be taken in order to use API calls with the Meraki enterprise cloud-managed networking infrastructure service?",
+    "c": [
+      "The Meraki Dashboard API must first be enabled under Organizations > Settings within the GUI.",
+      "Each cloud-managed organization must specify API access and allow the Meraki Dashboard administrator to employ site-specific APIs.",
+      "The engineer must first generate an API key by going to the My Profile page within the GUI.",
+      "A GET request must be created and include header parameters including authentication credentials and the Meraki API URL."
+    ],
+    "a": 0
+  },
+  // Question 22
+  {
+    "q": "What does the Intersight REST API enable an application developer to access?",
+    "c": [
+      "JavaScript Object Notation",
+      "Management Information Model",
+      "IETF Interface",
+      "Universal Resource Locator"
+    ],
+    "a": 1
+  },
+  // Question 23
+  {
+    "q": "A student in the DevNet class is learning SDKs and APIs. What is the difference between an API and an SDK?",
+    "c": [
+      "An API is essentially a documented set of URIs, whereas an SDK is a package integrated with code examples and libraries.",
+      "An API contains the components that have been created for a specific purpose, whereas an SDK is commonly an interface for a service.",
+      "An API is a tool box that contains multiple SDKs, whereas each SDK allows the creation of software for a specific hardware platform.",
+      "An API is a software development tool for developing applications, whereas an SDK is a set of protocols for building application software."
+    ],
+    "a": 0
+  },
+  // Question 24
+  {
+    "q": "Which modeling language is most commonly used for data modeling?",
+    "c": [
+      "Python",
+      "YAML",
+      "YANG",
+      "SQL"
+    ],
+    "a": 2
+  },
+  // Question 25.1
+  {
+    "q": "Match the description to the corresponding layer of the OSI model: APPLICATION LAYER. Choose two.",
+    "c": [
+      "describes the process of addressing and routing messages through an internetwork",
+      "restarts dialog between source and destination applications when the dialog is disrupted",
+      "compresses the data in a way that can be decompressed by the destination device",
+      "includes protocols that provide specific functionality to a variety of end user applications",
+      "provides the interface between applications and the underlying network",
+      "ensures that data from the source device can be interpreted by the appropriate application on the destination device",
+      "handles the exchange of information to initiate dialog between source and destination applications"
+    ],
+    "a": [
+      3,
+      4
+    ]
+  },
+  // Question 25.2
+  {
+    "q": "Match the description to the corresponding layer of the OSI model: PRESENTATION LAYER. Choose two.",
+    "c": [
+      "describes the process of addressing and routing messages through an internetwork",
+      "restarts dialog between source and destination applications when the dialog is disrupted",
+      "compresses the data in a way that can be decompressed by the destination device",
+      "includes protocols that provide specific functionality to a variety of end user applications",
+      "provides the interface between applications and the underlying network",
+      "ensures that data from the source device can be interpreted by the appropriate application on the destination device",
+      "handles the exchange of information to initiate dialog between source and destination applications"
+    ],
+    "a": [
+      2,
+      5
+    ]
+  },
+  // Question 25.3
+  {
+    "q": "Match the description to the corresponding layer of the OSI model: SESSION LAYER. Choose two.",
+    "c": [
+      "describes the process of addressing and routing messages through an internetwork",
+      "restarts dialog between source and destination applications when the dialog is disrupted",
+      "compresses the data in a way that can be decompressed by the destination device",
+      "includes protocols that provide specific functionality to a variety of end user applications",
+      "provides the interface between applications and the underlying network",
+      "ensures that data from the source device can be interpreted by the appropriate application on the destination device",
+      "handles the exchange of information to initiate dialog between source and destination applications"
+    ],
+    "a": [
+      1,
+      6
+    ]
+  },
+  // Question 26
+  {
+    "q": "Which field in an 802.1Q Ethernet frame is used by switches to identify VLAN membership of the frame?",
+    "c": [
+      "Tag",
+      "Data",
+      "FCS",
+      "Preamble"
+    ],
+    "a": 0
+  },
+  // Question 27
+  {
+    "q": "Which two statements are correct if a configured NTP master on a network cannot reach any clock with a lower stratum number? (Choose two.)",
+    "c": [
+      "The NTP master will lower its stratum number.",
+      "The NTP master will be the clock with 1 as its stratum number.",
+      "Other systems will be willing to synchronize to that master using NTP.",
+      "The NTP master will claim to be synchronized at the configured stratum number.",
+      "An NTP server with a higher stratum number will become the master."
+    ],
+    "a": [
+      2,
+      3
+    ]
+  },
+  // Question 28
+  {
+    "q": "What are three parts of an IPv6 global unicast address? (Choose three.)",
+    "c": [
+      "a global routing prefix that is used to identify the network portion of the address that has been provided by an ISP",
+      "a global routing prefix that is used to identify the portion of the network address provided by a local administrator",
+      "an interface ID that is used to identify the local network for a particular host",
+      "an interface ID that is used to identify the local host on the network",
+      "a subnet ID that is used to identify networks inside of the local enterprise site"
+    ],
+    "a": [
+      0,
+      3,
+      4
+    ]
+  },
+  // Question 29.1
+  {
+    "q": "Match the IPv6 address to the IPv6 address type: LINK-LOCAL. Choose two.",
+    "c": [
+      "`2001:DB8:10::12`",
+      "`FF02::1:FF3A:25C9`",
+      "`2001:DB8:A1:0B:C78::1`",
+      "`FE80:0:56BA:FFEE:A0B4:47FF:FE36:532B`",
+      "`FF02::2`",
+      "`::1/128`",
+      "`FE80::1`"
+    ],
+    "a": [
+      3,
+      6
+    ]
+  },
+  // Question 29.2
+  {
+    "q": "Match the IPv6 address to the IPv6 address type: MULTICAST. Choose two.",
+    "c": [
+      "`2001:DB8:10::12`",
+      "`FF02::1:FF3A:25C9`",
+      "`2001:DB8:A1:0B:C78::1`",
+      "`FE80:0:56BA:FFEE:A0B4:47FF:FE36:532B`",
+      "`FF02::2`",
+      "`::1/128`",
+      "`FE80::1`"
+    ],
+    "a": [
+      1,
+      4
+    ]
+  },
+  // Question 29.3
+  {
+    "q": "Match the IPv6 address to the IPv6 address type: GLOBAL UNICAST. Choose two.",
+    "c": [
+      "`2001:DB8:10::12`",
+      "`FF02::1:FF3A:25C9`",
+      "`2001:DB8:A1:0B:C78::1`",
+      "`FE80:0:56BA:FFEE:A0B4:47FF:FE36:532B`",
+      "`FF02::2`",
+      "`::1/128`",
+      "`FE80::1`"
+    ],
+    "a": [
+      0,
+      2
+    ]
+  },
+  // Question 30
+  {
+    "q": "What attribute of a NIC would place it at the data link layer of the OSI model?",
+    "c": [
+      "IP address",
+      "RJ-45 port",
+      "attached Ethernet cable",
+      "MAC address",
+      "TCP/IP protocol stack"
+    ],
+    "a": 3
+  },
+  // Question 31.1
+  {
+    "q": "Match the firewall function to the type of threat protection it provides to the network. Prevents access based on IP or MAC address.",
+    "c": [
+      "packet filtering",
+      "URL filtering",
+      "network address translator",
+      "stateful packet inspection",
+      "application filtering"
+    ],
+    "a": 0
+  },
+  // Question 31.2
+  {
+    "q": "Match the firewall function to the type of threat protection it provides to the network. Prevents access to websites.",
+    "c": [
+      "packet filtering",
+      "URL filtering",
+      "network address translator",
+      "stateful packet inspection",
+      "application filtering"
+    ],
+    "a": 1
+  },
+  // Question 31.3
+  {
+    "q": "Match the firewall function to the type of threat protection it provides to the network. Prevents unsolicited incoming sessions.",
+    "c": [
+      "packet filtering",
+      "URL filtering",
+      "network address translator",
+      "stateful packet inspection",
+      "application filtering"
+    ],
+    "a": 3
+  },
+  // Question 31.4
+  {
+    "q": "Match the firewall function to the type of threat protection it provides to the network. Prevents access by port number.",
+    "c": [
+      "packet filtering",
+      "URL filtering",
+      "network address translator",
+      "stateful packet inspection",
+      "application filtering"
+    ],
+    "a": 4
+  },
+  // Question 32
+  {
+    "q": "Which protocol automates assignment of IP addresses on a network, and which port number does it use? (Choose two.)",
+    "c": [
+      "DHCP",
+      "DNS",
+      "SMB",
+      "53",
+      "67",
+      "80"
+    ],
+    "a": [
+      0,
+      4
+    ]
+  },
+  // Question 33
+  {
+    "q": "What are the two types of DevNet Sandboxes? (Choose two.)",
+    "c": [
+      "assigned",
+      "always-on",
+      "reserved",
+      "internal-use only",
+      "exclusive"
+    ],
+    "a": [
+      1,
+      2
+    ]
+  },
+  // Question 34
+  {
+    "q": "Which fee-based Cisco DevNet developer support option provides a response time of 1 business day?",
+    "c": [
+      "knowledge base",
+      "chat with DevNet",
+      "case-based ticket",
+      "community forum"
+    ],
+    "a": 2
+  },
+  // Question 35
+  {
+    "q": "When working with both a live production environment and testing code in a shared developer sandbox, what are two important rules to follow? (Choose two.)",
+    "c": [
+      "Never request assistance or share information in community or public environments.",
+      "Never use publicly posted tokens or credentials in a production environment.",
+      "Never provide any identifying information in community or public environments.",
+      "Never use a customized token in the sandbox, but instead use personal tokens that currently exist.",
+      "Never use any personal tokens in the sandbox, but instead use a customized token for development."
+    ],
+    "a": [
+      1,
+      4
+    ]
+  },
+  // Question 36
+  {
+    "q": "Which DevNet resource would a student use to learn how to make REST API requests?",
+    "c": [
+      "DevNet Learning Labs",
+      "DevNet Sandbox",
+      "Code Exchange",
+      "DevNet Support"
+    ],
+    "a": 0
+  },
+  // Question 37
+  {
+    "q": "Which two forums are available on the Cisco Developer Community? (Choose two.)",
+    "c": [
+      "Developer Automation",
+      "Developer Networking",
+      "Developer Coding",
+      "Developer Support",
+      "Developer Security"
+    ],
+    "a": [
+      1,
+      4
+    ]
+  },
+  // Question 38
+  {
+    "q": "What are two benefits of using automation for IT infrastructure? (Choose two.)",
+    "c": [
+      "increased implementation of specific opinionated companion components",
+      "increased speed in the deployment of technologies and products",
+      "reduced user requisition requests for on-demand infrastructure",
+      "reduced risk while working at scale",
+      "reduced need for IT personnel and operations staff"
+    ],
+    "a": [
+      1,
+      3
+    ]
+  },
+  // Question 39
+  {
+    "q": "Which component is required by both Puppet and Chef to be run on hosts?",
+    "c": [
+      "agents that query a server to determine their desired state, then converge upon it",
+      "cron jobs that access a server to randomize access times to prevent server overload",
+      "IPtables that enable masquerade tunneling",
+      "certificates for authentication and encryption"
+    ],
+    "a": 0
+  },
+  // Question 40
+  {
+    "q": "What are two processes that can be used to execute remote scripts securely? (Choose two.)",
+    "c": [
+      "pipe scripts to a remote machine using cat | telnet and execute them in sequence with other commands, capturing and returning results to a local terminal",
+      "access the built-in rexec command within Bash, target the IP address of the remote machine, and execute the Bash command",
+      "store scripts locally, transmit them to a target machine with scp, log into the remote machine via ssh, and execute the scripts",
+      "store scripts on a webserver, log into the remote machine, and retrieve the scripts using wget via HTTP",
+      "store scripts in a Git repository, install git on the remote machine, clone the repo, check out a branch, and execute the scripts"
+    ],
+    "a": [
+      2,
+      4
+    ]
+  },
+  // Question 41
+  {
+    "q": "What is an example of an SLI?",
+    "c": [
+      "All services provided include data integrity and security and comply with local regulations about where and how data is stored.",
+      "95% of requests will be served within 75 milliseconds.",
+      "All applications being provided will offer a good-enough experience to the user base.",
+      "100% availability will be maintained for any services provided."
+    ],
+    "a": 1
+  },
+  // Question 42
+  {
+    "q": "Which component of a software-defined infrastructure provides available cloud resources within hours or minutes of needing them?",
+    "c": [
+      "repeatability",
+      "observability",
+      "self-service",
+      "platform abstraction"
+    ],
+    "a": 2
+  },
+  // Question 43
+  {
+    "q": "A user is working on Ansible on the local NMS to manage remote network devices. The user issues the `ansible webservers -m ping` command to test the communication. What is the parameter `ping` in the command?",
+    "c": [
+      "a function",
+      "a class",
+      "a module",
+      "a method"
+    ],
+    "a": 2
+  },
+  // Question 44
+  {
+    "q": "A network operator is testing a network management application that uses REST API to communicate with network devices. The operator received an HTTP response code 403 in a test step. What does this response code indicate?",
+    "c": [
+      "Client has not authenticated to access the site or API call.",
+      "The page at HTTP URL location does not exist or is hidden.",
+      "Request failed due to a client-side issue.",
+      "Access is not granted based on supplied credentials."
+    ],
+    "a": 3
+  },
+  // Question 45
+  {
+    "q": "Which three characteristics are associated with the SOAP architecture? (Choose three.)",
+    "c": [
+      "stateless",
+      "neutral",
+      "extensible",
+      "layered system",
+      "independent",
+      "uniform interface"
+    ],
+    "a": [
+      1,
+      2,
+      4
+    ]
+  },
+  // Question 46
+  {
+    "q": "A client is using an API key to authenticate and access resources on a website through a REST API. The string in the API request is `GET http://example.com:8080/v1/books?API_KEY=<key>`. Which component in the API request is used to provide this string?",
+    "c": [
+      "cookie",
+      "query string",
+      "header",
+      "body data"
+    ],
+    "a": 1
+  },
+  // Question 47
+  {
+    "q": "Refer to the exhibit. A student is learning network automation with Python and REST API. The student constructs a small Python script to get information from a local network device. The device is a sandbox located inside the college lab and it is using a self-signed SSL certificate. Which parameter is needed in the Python code (in place of the question mark) to skip the SSL verification?\n\n```python\nimport requests\n\nuri = \"https://mysandbox.myschool.edu/api/v1/network-interfaces\"\nresp = requests.get(uri, ?)\n```",
+    "c": [
+      "`verify = True`",
+      "`verify = False`",
+      "`verify = NO`",
+      "`verify = YES`"
+    ],
+    "a": 1
+  },
+  // Question 48
+  {
+    "q": "What are two features of REST APIs? (Choose two.)",
+    "c": [
+      "They communicate over HTTP.",
+      "They follow the Representational State Transfer principles.",
+      "Requests always contain data.",
+      "Responses are always in JSON format.",
+      "They maintain session states in communications."
+    ],
+    "a": [
+      0,
+      1
+    ]
+  },
+  // Question 49
+  {
+    "q": "What are two advantages of using an API rate limit? (Choose two.)",
+    "c": [
+      "It protects against a DoS attack.",
+      "It reduces the amount of overhead within the API request.",
+      "It allows requests to be processed in a prioritized manner.",
+      "It supports token passing so that each client gets a turn.",
+      "It provides better quality of service and response time."
+    ],
+    "a": [
+      0,
+      4
+    ]
+  },
+  // Question 50
+  {
+    "q": "Which three authentication mechanisms are used in REST APIs? (Choose three.)",
+    "c": [
+      "basic authentication",
+      "OAuth",
+      "open authentication",
+      "API Key",
+      "bearer authentication",
+      "SSO"
+    ],
+    "a": [
+      0,
+      3,
+      4
+    ]
+  },
+  // Question 51
+  {
+    "q": "What are two advantages of using an API rate limit? (Choose two.)",
+    "c": [
+      "It reduces the amount of overhead within the API request.",
+      "It protects against a DoS attack.",
+      "It allows requests to be processed in a prioritized manner.",
+      "It provides better quality of service and response time.",
+      "It supports token passing so that each client gets a turn."
+    ],
+    "a": [
+      1,
+      3
+    ]
+  },
+  // Question 52
+  {
+    "q": "What are three characteristics of containers on a host server? (Choose three.)",
+    "c": [
+      "They all share the same OS.",
+      "They are isolated from each other.",
+      "They leverage the kernel of the host OS for a quick start.",
+      "They include a guest OS.",
+      "They virtualize a physical server.",
+      "They are resource intensive and require several minutes to start."
+    ],
+    "a": [
+      0,
+      1,
+      2
+    ]
+  },
+  // Question 53
+  {
+    "q": "Which two statements accurately describe an advantage or a disadvantage when deploying NAT for IPv4 in a network? (Choose two.)",
+    "c": [
+      "NAT adds authentication capability to IPv4.",
+      "NAT introduces problems for some applications that require end-to-end connectivity.",
+      "NAT will impact negatively on switch performance.",
+      "NAT provides a solution to slow down the IPv4 address depletion.",
+      "NAT improves packet handling.",
+      "NAT causes routing tables to include more information."
+    ],
+    "a": [
+      1,
+      3
+    ]
+  },
+  // Question 54
+  {
+    "q": "What is one function of a Layer 2 switch?",
+    "c": [
+      "forwards data based on logical addressing",
+      "duplicates the electrical signal of each frame to every port",
+      "learns the port assigned to a host by examining the destination MAC address",
+      "determines which interface is used to forward a frame based on the destination MAC address"
+    ],
+    "a": 3
+  },
+  // Question 55
+  {
+    "q": "What is the purpose of the subnet mask in conjunction with an IP address?",
+    "c": [
+      "to uniquely identify a host on a network",
+      "to identify whether the address is public or private",
+      "to determine the subnet to which the host belongs",
+      "to mask the IP address to outsiders"
+    ],
+    "a": 2
+  },
+  // Question 56
+  {
+    "q": "Which type of threat defense is provided by Cisco Umbrella?",
+    "c": [
+      "blocking requests to malicious Internet destinations",
+      "monitoring and analyzing network traffic for potential network intrusion attacks",
+      "identifying and blocking zero-day threats that manage to infiltrate the network",
+      "blocking hidden malware from both suspicious and legitimate websites"
+    ],
+    "a": 0
+  },
+  // Question 57
+  {
+    "q": "What are two features of the formal code review? (Choose two.)",
+    "c": [
+      "For a quicker turnaround, it involves only one reviewer",
+      "It involves the developer going through code with the reviewer line-by-line.",
+      "It promotes discussion among all of the reviewers.",
+      "It allows the developer to make changes on the spot.",
+      "It involves a review of the entire code base in a series of meetings."
+    ],
+    "a": [
+      2,
+      4
+    ]
+  },
+  // Question 58
+  {
+    "q": "What is immutable infrastructure in DevOps?",
+    "c": [
+      "infrastructure that is deployed with all component versions locked except for the ability to perform manual configuration changes",
+      "infrastructure that is only deployed and maintained in containers",
+      "infrastructure that is entirely maintained and deployed in code and never subjected to manual changes",
+      "virtualized infrastructure that is deployed as golden images"
+    ],
+    "a": 2
+  },
+  // Question 59
+  {
+    "q": "What is a benefit of using a bare metal deployment solution?",
+    "c": [
+      "increased processor and memory resource flexibility",
+      "direct access to hardware resources for increased efficiency",
+      "enhanced security",
+      "addition of an extra layer of abstraction"
+    ],
+    "a": 1
+  },
+  // Question 60
+  {
+    "q": "What are two characteristics of containers that are running on the same host server? (Choose two.)",
+    "c": [
+      "They all share the same host operating system.",
+      "They are isolated from each other.",
+      "They each include a guest operating system.",
+      "They each virtualize a different physical server.",
+      "They are resource intensive and require several minutes to start."
+    ],
+    "a": [
+      0,
+      1
+    ]
+  },
+  // Question 61
+  {
+    "q": "What type of attack is being attempted if code similar to this is entered in the login field on a web site?\n\n```sql\nSELECT REPLACE (User_Name, 'administrator', 'hacker') Userlist FROM Credentials;\n```",
+    "c": [
+      "DoS",
+      "zero day",
+      "brute force",
+      "SQL injection"
+    ],
+    "a": 3
+  },
+  // Question 62
+  {
+    "q": "A user is testing an application by sending requests to gather information from a network device through a REST API. The user reviews the API responses and notices an HTTP header string of `Cache-Control: max-age=3600, public`. Which two statements describe the HTTP directive? (Choose two.)",
+    "c": [
+      "The response can be saved in cache and the cached content is open to public access.",
+      "The client web browser can save the response in the cache and it will expire in an hour.",
+      "Only responses to requests with the HTTP protocol can be cached.",
+      "The response may be stored by any cache, even if the response is normally noncacheable.",
+      "The response can be saved in cache and the information must be refreshed after 60 minutes"
+    ],
+    "a": [
+      1,
+      3
+    ]
+  },
+  // Question 63
+  {
+    "q": "What is Bash?",
+    "c": [
+      "a web application framework written in Python",
+      "a code injection technique used to attack data-driven applications",
+      "a Linux script engine that allows commands to be entered on the command line",
+      "a philosophy for software deployment that figures prominently in the field of DevOps"
+    ],
+    "a": 2
+  },
+  // Question 64.1
+  {
+    "q": "Match the principles in the uniform interface constraint of REST to the description. A resource must be identified in the request as the individual object.",
+    "c": [
+      "manipulation of resources through representations",
+      "hypermedia as the engine of application state",
+      "independence of client and server",
+      "notification of cache capability",
+      "self-descriptive messages",
+      "identification of resources"
+    ],
+    "a": 5
+  },
+  // Question 64.2
+  {
+    "q": "Match the principles in the uniform interface constraint of REST to the description. Each message must contain all the information for the recipient to process.",
+    "c": [
+      "manipulation of resources through representations",
+      "hypermedia as the engine of application state",
+      "independence of client and server",
+      "notification of cache capability",
+      "self-descriptive messages",
+      "identification of resources"
+    ],
+    "a": 4
+  },
+  // Question 64.3
+  {
+    "q": "Match the principles in the uniform interface constraint of REST to the description. The server must include additional actions and resources available for the client to access supplemental information about the resource.",
+    "c": [
+      "manipulation of resources through representations",
+      "hypermedia as the engine of application state",
+      "independence of client and server",
+      "notification of cache capability",
+      "self-descriptive messages",
+      "identification of resources"
+    ],
+    "a": 1
+  },
+  // Question 64.4
+  {
+    "q": "Match the principles in the uniform interface constraint of REST to the description. The client receives a representation of the resource from the server that must contain enough data for the client to handle the resource.",
+    "c": [
+      "manipulation of resources through representations",
+      "hypermedia as the engine of application state",
+      "independence of client and server",
+      "notification of cache capability",
+      "self-descriptive messages",
+      "identification of resources"
+    ],
+    "a": 0
+  },
+  // Question 65
+  {
+    "q": "What is a philosophy associated with the test-driven development process?",
+    "c": [
+      "Application code is developed at a slower pace to allow for repetitive testing.",
+      "Application code should be written before validating system design and tested for functionality as needed.",
+      "More than enough code is written to support the application.",
+      "Failures are expected to occur in order to limit the application code to only what is needed to pass the test."
+    ],
+    "a": 3
+  },
+  // Question 66
+  {
+    "q": "What process would need to be taken to extract information from XML and convert it into a form that Python could access conveniently?",
+    "c": [
+      "decoding",
+      "parsing",
+      "encoding",
+      "serializing"
+    ],
+    "a": 1
+  },
+  // Question 67
+  {
+    "q": "What is the outcome of performing a Git merge between two branches?\n\n> Source-key inconsistency: Question 81 repeats this question but marks a different choice. The marking below follows this question in the PDF.",
+    "c": [
+      "The changes/commits located within both the source branch and target branch are modified to cause the branches to converge.",
+      "The changes/commits of files within the target branch are analyzed against the changes/commits located within the source branch using a generic comparison tool.",
+      "The changes/commits located within the target branch are modified to mirror the changes/commits stored within the source branch.",
+      "The changes/commits located within the source branch are modified to mirror the changes/commits stored within the target branch."
+    ],
+    "a": 1
+  },
+  // Question 68
+  {
+    "q": "In which situation would a router be used?",
+    "c": [
+      "when performing a formal code review",
+      "when testing an app on a cloud-based server",
+      "when developing an app on a private server located on the same network as the development team",
+      "when authenticating to a REST API service on the local host"
+    ],
+    "a": 1
+  },
+  // Question 69
+  {
+    "q": "A network app developer has configured an app to use a particular DNS server in order to test the application against a test database. The developer suspects a DNS issue. Which command could be used to verify a particular domain name?",
+    "c": [
+      "`sudo puppet agent -t`",
+      "`nslookup`",
+      "`ifconfig`",
+      "`ssh -p 53`"
+    ],
+    "a": 1
+  },
+  // Question 70
+  {
+    "q": "A user makes some REST API calls to a server and the responses from the server include third-party executable code. The user notices that the responses do not work. Which network device may prevent the third-party code from execution?",
+    "c": [
+      "proxy server",
+      "reverse proxy server",
+      "Layer 3 switch",
+      "firewall"
+    ],
+    "a": 3
+  },
+  // Question 71
+  {
+    "q": "What are two reasons a VLAN would be used on a Layer 2 switch? (Choose two.)",
+    "c": [
+      "to create separate broadcast domains on a switch",
+      "to filter network traffic based on protocol port numbers",
+      "to allow a router to broadcast traffic between two networks",
+      "to allow multiple networks to be created at Layer 2",
+      "to allow traffic to be sent between two networks"
+    ],
+    "a": [
+      0,
+      3
+    ]
+  },
+  // Question 72
+  {
+    "q": "A user is testing an application by sending requests to gather information from a network device through a REST API. The user expects a very large amount of data to be returned. The user requests that the network device sends the data back with the compression algorithm of gzip. What response header string would indicate that the return data is compressed as requested?",
+    "c": [
+      "`Accept-Encoding: compress`",
+      "`Accept-Encoding: gzip`",
+      "`Content-Encoding: compress; gzip`",
+      "`Content-Encoding: gzip`"
+    ],
+    "a": 3
+  },
+  // Question 73.1
+  {
+    "q": "Match the protocol to the description. Resolves a host name to an IP address.",
+    "c": [
+      "ARP",
+      "DHCP",
+      "DNS",
+      "NAT",
+      "NTP",
+      "SNMP"
+    ],
+    "a": 2
+  },
+  // Question 73.2
+  {
+    "q": "Match the protocol to the description. Facilitates network and device monitoring.",
+    "c": [
+      "ARP",
+      "DHCP",
+      "DNS",
+      "NAT",
+      "NTP",
+      "SNMP"
+    ],
+    "a": 5
+  },
+  // Question 73.3
+  {
+    "q": "Match the protocol to the description. Extends the lifetime of IPv4 addresses.",
+    "c": [
+      "ARP",
+      "DHCP",
+      "DNS",
+      "NAT",
+      "NTP",
+      "SNMP"
+    ],
+    "a": 3
+  },
+  // Question 73.4
+  {
+    "q": "Match the protocol to the description. Provides IP address configuration information.",
+    "c": [
+      "ARP",
+      "DHCP",
+      "DNS",
+      "NAT",
+      "NTP",
+      "SNMP"
+    ],
+    "a": 1
+  },
+  // Question 73.5
+  {
+    "q": "Match the protocol to the description. Provides accurate clock-related information.",
+    "c": [
+      "ARP",
+      "DHCP",
+      "DNS",
+      "NAT",
+      "NTP",
+      "SNMP"
+    ],
+    "a": 4
+  },
+  // Question 74.1
+  {
+    "q": "Refer to the exhibit. Match the Python coding components to the location. Location A.\n\n**Code exhibit shared by Questions 74.1-74.7:**\n\n```python\nimport requests\n\naccess_token = 'valid_token'\n\nurl = 'https://webexapis.com/v1/rooms'\nheaders = {\n    'A': 'Bearer {}'.format(access_token),\n    'B': 'C'\n}\nparams = {'D': 'E'}\n\nres = requests.get(F, G, params=params)\nprint(res.json())\n```\n\n> Source note: A-G are substitution labels. The completed values are strings in the headers and parameter dictionary, while F and G are code expressions.",
+    "c": [
+      "`url`",
+      "`100`",
+      "`max`",
+      "`import json`",
+      "`Authorization`",
+      "`Content-Type`",
+      "`application/json`",
+      "`headers=headers`"
+    ],
+    "a": 4
+  },
+  // Question 74.2
+  {
+    "q": "Refer to the exhibit. Match the Python coding components to the location. Location B.\n\n```python\nimport requests\n\naccess_token = 'valid_token'\n\nurl = 'https://webexapis.com/v1/rooms'\nheaders = {\n    'A': 'Bearer {}'.format(access_token),\n    'B': 'C'\n}\nparams = {'D': 'E'}\n\nres = requests.get(F, G, params=params)\nprint(res.json())\n```",
+    "c": [
+      "`url`",
+      "`100`",
+      "`max`",
+      "`import json`",
+      "`Authorization`",
+      "`Content-Type`",
+      "`application/json`",
+      "`headers=headers`"
+    ],
+    "a": 5
+  },
+  // Question 74.3
+  {
+    "q": "Refer to the exhibit. Match the Python coding components to the location. Location C.\n\n```python\nimport requests\n\naccess_token = 'valid_token'\n\nurl = 'https://webexapis.com/v1/rooms'\nheaders = {\n    'A': 'Bearer {}'.format(access_token),\n    'B': 'C'\n}\nparams = {'D': 'E'}\n\nres = requests.get(F, G, params=params)\nprint(res.json())\n```",
+    "c": [
+      "`url`",
+      "`100`",
+      "`max`",
+      "`import json`",
+      "`Authorization`",
+      "`Content-Type`",
+      "`application/json`",
+      "`headers=headers`"
+    ],
+    "a": 6
+  },
+  // Question 74.4
+  {
+    "q": "Refer to the exhibit. Match the Python coding components to the location. Location D.\n\n```python\nimport requests\n\naccess_token = 'valid_token'\n\nurl = 'https://webexapis.com/v1/rooms'\nheaders = {\n    'A': 'Bearer {}'.format(access_token),\n    'B': 'C'\n}\nparams = {'D': 'E'}\n\nres = requests.get(F, G, params=params)\nprint(res.json())\n```",
+    "c": [
+      "`url`",
+      "`100`",
+      "`max`",
+      "`import json`",
+      "`Authorization`",
+      "`Content-Type`",
+      "`application/json`",
+      "`headers=headers`"
+    ],
+    "a": 2
+  },
+  // Question 74.5
+  {
+    "q": "Refer to the exhibit. Match the Python coding components to the location. Location E.\n\n```python\nimport requests\n\naccess_token = 'valid_token'\n\nurl = 'https://webexapis.com/v1/rooms'\nheaders = {\n    'A': 'Bearer {}'.format(access_token),\n    'B': 'C'\n}\nparams = {'D': 'E'}\n\nres = requests.get(F, G, params=params)\nprint(res.json())\n```",
+    "c": [
+      "`url`",
+      "`100`",
+      "`max`",
+      "`import json`",
+      "`Authorization`",
+      "`Content-Type`",
+      "`application/json`",
+      "`headers=headers`"
+    ],
+    "a": 1
+  },
+  // Question 74.6
+  {
+    "q": "Refer to the exhibit. Match the Python coding components to the location. Location F.\n\n```python\nimport requests\n\naccess_token = 'valid_token'\n\nurl = 'https://webexapis.com/v1/rooms'\nheaders = {\n    'A': 'Bearer {}'.format(access_token),\n    'B': 'C'\n}\nparams = {'D': 'E'}\n\nres = requests.get(F, G, params=params)\nprint(res.json())\n```",
+    "c": [
+      "`url`",
+      "`100`",
+      "`max`",
+      "`import json`",
+      "`Authorization`",
+      "`Content-Type`",
+      "`application/json`",
+      "`headers=headers`"
+    ],
+    "a": 0
+  },
+  // Question 74.7
+  {
+    "q": "Refer to the exhibit. Match the Python coding components to the location. Location G.\n\n```python\nimport requests\n\naccess_token = 'valid_token'\n\nurl = 'https://webexapis.com/v1/rooms'\nheaders = {\n    'A': 'Bearer {}'.format(access_token),\n    'B': 'C'\n}\nparams = {'D': 'E'}\n\nres = requests.get(F, G, params=params)\nprint(res.json())\n```",
+    "c": [
+      "`url`",
+      "`100`",
+      "`max`",
+      "`import json`",
+      "`Authorization`",
+      "`Content-Type`",
+      "`application/json`",
+      "`headers=headers`"
+    ],
+    "a": 7
+  },
+  // Question 75.1
+  {
+    "q": "Refer to the exhibit. Match the items needed in the Python script. Item A.\n\n**Code exhibit shared by Questions 75.1-75.5:**\n\n```python\nimport requests\n\"Item A\"\napi_url = \"http://localhost:58000/api/v1/ticket\"\n\nheaders = {\n    \"content-type\": \"application/json\"\n}\n\nBody = {\n    \"Item B\"\n}\n\nresp = requests.post(api_url, json.dumps(body),\n                     headers=headers, verify=False)\n\nprint(\"Ticket request status: \", \"Item C\")\nresponse1 = \"Item D\"\n\nserviceTicket = response1[\"response\"][\"Item E\"]\nprint(\"The service ticket number is: \", serviceTicket)\n```\n\n> Source note: `Body` in the assignment and `body` in the request differ in capitalization in the source. This discrepancy is preserved. Placeholder quotes are part of the exercise and must be replaced appropriately when completing the script. The full request line is recovered from the image; its duplicate text on page 45 is clipped.",
+    "c": [
+      "`import xml`",
+      "`import json`",
+      "`resp.json()`",
+      "`serviceTicket`",
+      "`import ncclient`",
+      "`resp.status_code`",
+      "`\"username\": \"cisco\", \"password\": \"cisco123!\"`"
+    ],
+    "a": 1
+  },
+  // Question 75.2
+  {
+    "q": "Refer to the exhibit. Match the items needed in the Python script. Item B.\n\n```python\nimport requests\n\"Item A\"\napi_url = \"http://localhost:58000/api/v1/ticket\"\n\nheaders = {\n    \"content-type\": \"application/json\"\n}\n\nBody = {\n    \"Item B\"\n}\n\nresp = requests.post(api_url, json.dumps(body),\n                     headers=headers, verify=False)\n\nprint(\"Ticket request status: \", \"Item C\")\nresponse1 = \"Item D\"\n\nserviceTicket = response1[\"response\"][\"Item E\"]\nprint(\"The service ticket number is: \", serviceTicket)\n```",
+    "c": [
+      "`import xml`",
+      "`import json`",
+      "`resp.json()`",
+      "`serviceTicket`",
+      "`import ncclient`",
+      "`resp.status_code`",
+      "`\"username\": \"cisco\", \"password\": \"cisco123!\"`"
+    ],
+    "a": 6
+  },
+  // Question 75.3
+  {
+    "q": "Refer to the exhibit. Match the items needed in the Python script. Item C.\n\n```python\nimport requests\n\"Item A\"\napi_url = \"http://localhost:58000/api/v1/ticket\"\n\nheaders = {\n    \"content-type\": \"application/json\"\n}\n\nBody = {\n    \"Item B\"\n}\n\nresp = requests.post(api_url, json.dumps(body),\n                     headers=headers, verify=False)\n\nprint(\"Ticket request status: \", \"Item C\")\nresponse1 = \"Item D\"\n\nserviceTicket = response1[\"response\"][\"Item E\"]\nprint(\"The service ticket number is: \", serviceTicket)\n```",
+    "c": [
+      "`import xml`",
+      "`import json`",
+      "`resp.json()`",
+      "`serviceTicket`",
+      "`import ncclient`",
+      "`resp.status_code`",
+      "`\"username\": \"cisco\", \"password\": \"cisco123!\"`"
+    ],
+    "a": 5
+  },
+  // Question 75.4
+  {
+    "q": "Refer to the exhibit. Match the items needed in the Python script. Item D.\n\n```python\nimport requests\n\"Item A\"\napi_url = \"http://localhost:58000/api/v1/ticket\"\n\nheaders = {\n    \"content-type\": \"application/json\"\n}\n\nBody = {\n    \"Item B\"\n}\n\nresp = requests.post(api_url, json.dumps(body),\n                     headers=headers, verify=False)\n\nprint(\"Ticket request status: \", \"Item C\")\nresponse1 = \"Item D\"\n\nserviceTicket = response1[\"response\"][\"Item E\"]\nprint(\"The service ticket number is: \", serviceTicket)\n```",
+    "c": [
+      "`import xml`",
+      "`import json`",
+      "`resp.json()`",
+      "`serviceTicket`",
+      "`import ncclient`",
+      "`resp.status_code`",
+      "`\"username\": \"cisco\", \"password\": \"cisco123!\"`"
+    ],
+    "a": 2
+  },
+  // Question 75.5
+  {
+    "q": "Refer to the exhibit. Match the items needed in the Python script. Item E.\n\n```python\nimport requests\n\"Item A\"\napi_url = \"http://localhost:58000/api/v1/ticket\"\n\nheaders = {\n    \"content-type\": \"application/json\"\n}\n\nBody = {\n    \"Item B\"\n}\n\nresp = requests.post(api_url, json.dumps(body),\n                     headers=headers, verify=False)\n\nprint(\"Ticket request status: \", \"Item C\")\nresponse1 = \"Item D\"\n\nserviceTicket = response1[\"response\"][\"Item E\"]\nprint(\"The service ticket number is: \", serviceTicket)\n```",
+    "c": [
+      "`import xml`",
+      "`import json`",
+      "`resp.json()`",
+      "`serviceTicket`",
+      "`import ncclient`",
+      "`resp.status_code`",
+      "`\"username\": \"cisco\", \"password\": \"cisco123!\"`"
+    ],
+    "a": 3
+  },
+  // Question 76
+  {
+    "q": "A user is developing an application to remotely manage a network device through the API. The features of the API should support the client-server model, JSON or XML data format, and stateless operation. What is an API architecture style that the developer could use?",
+    "c": [
+      "webhook",
+      "RPC",
+      "SOAP",
+      "REST"
+    ],
+    "a": 3
+  },
+  // Question 77
+  {
+    "q": "Which two statements describe the characteristics of the model-driven programmability implemented on Cisco IOS XE? (Choose two.)",
+    "c": [
+      "The configuration command `ip http secure-server` is required to enable RESTCONF over port 443.",
+      "Both NETCONF and RESTCONF support running and candidate data stores.",
+      "RESTCONF is enabled by the configuration command `restconf enable`.",
+      "NETCONF connections should be authenticated using AAA credentials.",
+      "NETCONF connections require that a VPN link be established first."
+    ],
+    "a": [
+      0,
+      3
+    ]
+  },
+  // Question 78
+  {
+    "q": "A student is learning network automation using the DevNet site. Which DevNet resource allows users to search and share their programming skills and experiences?",
+    "c": [
+      "Code Exchange",
+      "Sandbox",
+      "Learning Labs",
+      "Automation Exchange"
+    ],
+    "a": 0
+  },
+  // Question 79
+  {
+    "q": "A network administrator is evaluating Cisco UCS Manager products to deploy centralized management for the data center. The data center has about 500 physical servers. Which product should the administrator choose?",
+    "c": [
+      "UCS Central (UCSC)",
+      "Unified Communications Manager (CUCM)",
+      "UCS Manager (UCSM)",
+      "Integrated Management Controller (CIMC)"
+    ],
+    "a": 0
+  },
+  // Question 80
+  {
+    "q": "Which REST API supported by Cisco Unified Communications Manager is designed to enable end users to update and configure personal settings?",
+    "c": [
+      "UDS API",
+      "UC Manager Serviceability API",
+      "Telephony API",
+      "AXL API"
+    ],
+    "a": 0
+  },
+  // Question 81
+  {
+    "q": "What is the outcome of performing a Git merge between two branches?\n\n> Source-key inconsistency: Question 67 repeats this question but marks a different choice. The marking below follows this question in the PDF.",
+    "c": [
+      "The changes/commits located within both the source branch and target branch are modified to cause the branches to converge.",
+      "The changes/commits located within the source branch are modified to mirror the changes/commits stored within the target branch.",
+      "The changes/commits located within the target branch are modified to mirror the changes/commits stored within the source branch.",
+      "The changes/commits of files within the target branch are analyzed against the changes/commits located within the source branch using a generic comparison tool."
+    ],
+    "a": 2
+  },
+  // Question 82
+  {
+    "q": "What are two benefits of using a distributed version control system compared to other version control systems? (Choose two.)",
+    "c": [
+      "Every user has the ability to work on any file at any time.",
+      "An offline user is not required to make a copy of an important file before editing it further.",
+      "A simple database is used to store the delta between the versions of a single file.",
+      "A corrupt repository can be restored from any client system.",
+      "A single user can lock a file to prevent other users from modifying it until the single user is done editing it."
+    ],
+    "a": [
+      0,
+      3
+    ]
+  },
+  // Question 83.1
+  {
+    "q": "Match the Meraki APIs for integration to the description. A RESTful service for device provisioning, management, and monitoring.",
+    "c": [
+      "Intent API",
+      "Webhook API",
+      "MV Sense API",
+      "Dashboard API",
+      "Location Streaming API",
+      "External Captive Portal (EXCAP) API"
+    ],
+    "a": 3
+  },
+  // Question 83.2
+  {
+    "q": "Match the Meraki APIs for integration to the description. An HTTP POST method providing Wi-Fi and Bluetooth client location information.",
+    "c": [
+      "Intent API",
+      "Webhook API",
+      "MV Sense API",
+      "Dashboard API",
+      "Location Streaming API",
+      "External Captive Portal (EXCAP) API"
+    ],
+    "a": 4
+  },
+  // Question 83.3
+  {
+    "q": "Match the Meraki APIs for integration to the description. A real-time notification system for network alerts, covering events and network health.",
+    "c": [
+      "Intent API",
+      "Webhook API",
+      "MV Sense API",
+      "Dashboard API",
+      "Location Streaming API",
+      "External Captive Portal (EXCAP) API"
+    ],
+    "a": 1
+  },
+  // Question 83.4
+  {
+    "q": "Match the Meraki APIs for integration to the description. An API that enables an organization to build out custom engagement models at Wi-Fi access points.",
+    "c": [
+      "Intent API",
+      "Webhook API",
+      "MV Sense API",
+      "Dashboard API",
+      "Location Streaming API",
+      "External Captive Portal (EXCAP) API"
+    ],
+    "a": 5
+  },
+  // Question 83.5
+  {
+    "q": "Match the Meraki APIs for integration to the description. A combination of REST APIs and realtime MQTT stream supporting oversight of a physical space.",
+    "c": [
+      "Intent API",
+      "Webhook API",
+      "MV Sense API",
+      "Dashboard API",
+      "Location Streaming API",
+      "External Captive Portal (EXCAP) API"
+    ],
+    "a": 2
+  },
+  // Question 84
+  {
+    "q": "What two components form the Python-based network device test and validation solution of pyATS?",
+    "c": [
+      "Python and VIRL",
+      "Python and Genie",
+      "Python and Puppet",
+      "Python and Ansible"
+    ],
+    "a": 1
+  },
+  // Question 85.1
+  {
+    "q": "Match the Cisco NSO component to the description. Provides an internal API for locating network element configurations and automatic support for upgrade and downgrade of configuration data.",
+    "c": [
+      "Service Manager",
+      "Configuration Database",
+      "Device Manager"
+    ],
+    "a": 1
+  },
+  // Question 85.2
+  {
+    "q": "Match the Cisco NSO component to the description. Deploys configuration changes to multiple devices through the use of distributed transactions.",
+    "c": [
+      "Service Manager",
+      "Configuration Database",
+      "Device Manager"
+    ],
+    "a": 2
+  },
+  // Question 85.3
+  {
+    "q": "Match the Cisco NSO component to the description. Maintains device dependencies and provides a service self start for triggering diagnostic tests.",
+    "c": [
+      "Service Manager",
+      "Configuration Database",
+      "Device Manager"
+    ],
+    "a": 0
+  },
+  // Question 86
+  {
+    "q": "What are two symptoms that DNS is an issue when developing and testing network scripts? (Choose two.)",
+    "c": [
+      "no connection between the app and a remote server",
+      "host IP address showing 169.x.x.x",
+      "403 error code",
+      "authentication failure",
+      "1XX status code"
+    ],
+    "a": [
+      0,
+      3
+    ]
+  },
+  // Question 87
+  {
+    "q": "Refer to the exhibit. A company uses three servers to support a new network app. The network administrator is looking to include a load balancer as part of the network design to improve the performance of the application response. Where should the load balancer be installed?\n\n**Exhibit transcription:** A host connects through a cloud to a switch. The switch connects to three servers labeled \"Servers for remote app\"; an \"App storage\" device appears to their right.",
+    "c": [
+      "attached to the same switch as the servers",
+      "between the host and the cloud",
+      "between the servers and storage",
+      "within the cloud"
+    ],
+    "a": 0
+  },
+  // Question 88
+  {
+    "q": "What are two functions of MAC addresses in a LAN? (Choose two.)",
+    "c": [
+      "to indicate the best path between separate networks",
+      "to determine which host has priority to transfer data",
+      "to associate with a specific network IP address",
+      "to uniquely identify a node on a network",
+      "to allow the transfer of frames from source to destination"
+    ],
+    "a": [
+      3,
+      4
+    ]
+  },
+  // Question 89
+  {
+    "q": "What is a benefit to an organization of implementing edge computing?",
+    "c": [
+      "minimizes high levels of data transfer across the network",
+      "provides low latency and increased bandwidth for remote IoT devices",
+      "consolidates compute resources into a single cloud",
+      "allows all compute resources to be centralized in the data center"
+    ],
+    "a": 0
+  },
+  // Question 90
+  {
+    "q": "Refer to the exhibit. A student is learning network automation by using an API. The student constructs a Python file to communicate with a Webex Teams server. Which two statements describe characteristics of the script? (Choose two.)\n\n```python\nfrom webexteamssdk import WebexTeamsAPI, ApiError\naccess_token = 'get-your-token'\napi = WebexTeamsAPI(access_token=access_token)\ntry:\n    me = api.people.me()\n    print(me.emails)\nexcept ApiError as e:\n    print(e)\n```",
+    "c": [
+      "It is used to obtain an access token from the server.",
+      "It loads two modules from a Cisco SDK.",
+      "It is used to retrieve the email addresses associated with the student.",
+      "The term people in the script is a class object.",
+      "The access token is set with a WEBEX_TEAMS_ACCESS_TOKEN environment variable."
+    ],
+    "a": [
+      2,
+      3
+    ]
+  },
+  // Question 91
+  {
+    "q": "Which situation illustrates the use of a webhook application?",
+    "c": [
+      "A user sends a REST API call to a webhook server to poll a predefined data set.",
+      "Triggered by the operation of a user, a mobile application sends a REST API request to get information from a webhook server.",
+      "A network automation application queries a router to get CPU and memory usage over a period of time.",
+      "A developer subscribes to a webhook server for an application so that the application will receive a notification when an event occurs."
+    ],
+    "a": 3
+  },
+  // Question 92
+  {
+    "q": "Refer to the exhibit. A user is working on Ansible on the local NMS to manage remote network devices. Which file is the user creating?\n\n```ini\n# Enter the devices for Ansible playbooks\nMain-RT ansible_user=classuser ansible_password=class123! ansible_host=172.20.20.250\n```",
+    "c": [
+      "service",
+      "playbook",
+      "variable",
+      "hosts"
+    ],
+    "a": 3
+  },
+  // Question 93
+  {
+    "q": "Refer to the exhibit. A student is learning Python in the interpret mode. The student enters Python statements and after a while, an error message returns. What is a possible cause for the error?\n\n```pycon\n>>> import requests\n>>> url = \"https://sandboxdnac123.cisco.com/dna/intent/api/v1/network-device\"\n>>> resp = requests.get(url, verify = False)\n\n<output omitted>\n\nrequests.exceptions.ConnectionError:\nHTTPSConnectionPool(host='sandboxdnac123.cisco.com', port=443): Max\nretries exceeded with url: /dna/intent/api/v1/network-device\n(Caused by\nNewConnectionError('<urllib3.connection.VerifiedHTTPSConnection\nobject at 0x7fc606c1bf20>: Failed to establish a new connection:\n[Errno 110] Connection timed out'))\n```\n\n> Source note: The URL assignment is visually wrapped in the exhibit; it is joined above. The printed error is a connection timeout, while the PDF marks the DNS answer below.",
+    "c": [
+      "The student did not provide the authentication credentials.",
+      "The host domain name cannot be resolved.",
+      "The parameter of `verify = False` should be replaced with `verify = True`.",
+      "The resource on the host is not available."
+    ],
+    "a": 1
+  },
+  // Question 94
+  {
+    "q": "The development team in the IT department has decided to implement CI/CD. What are three characteristics of this strategy? (Choose three.)",
+    "c": [
+      "Strategies are used to limit the impact of a possible bad build to users.",
+      "CI/CD places a higher priority on satisfying the customer needs than does the development plan.",
+      "The integration and development process goes in one direction and can never go backwards.",
+      "It is modeled after the software development life cycle and is a more traditional implementation method.",
+      "The development process attempts to eliminate the problem of application merge conflicts.",
+      "Automation is part of the creation, verification, and deployment of software."
+    ],
+    "a": [
+      0,
+      4,
+      5
+    ]
+  },
+  // Question 95
+  {
+    "q": "What are two benefits of model-driven programmability in infrastructure automation? (Choose two.)",
+    "c": [
+      "uses human-readable configuration language",
+      "leverages open-source technology",
+      "leverages code that is coupled with transport, protocol, and encoding",
+      "relies on the use of device-specific scripts",
+      "uses device-specific CLIs"
+    ],
+    "a": [
+      0,
+      1
+    ]
+  },
+  // Question 96
+  {
+    "q": "How does Cisco VIRL benefit the testing and development of code and automation?",
+    "c": [
+      "Cisco VIRL can duplicate the performance of SDN software components in optimal production conditions.",
+      "Cisco VIRL can duplicate the same code that runs inside actual Cisco products.",
+      "Cisco VIRL can duplicate the performance of elite hardware components in optimal production conditions.",
+      "Cisco VIRL can duplicate network simulations using a .virl file, which is a JSON file."
+    ],
+    "a": 1
+  },
+  // Question 97
+  {
+    "q": "Refer to the exhibit. Which portion of the RESTful request specifies the API that is being requested?\n\n> Missing exhibit: No numbered RESTful-request exhibit appears with this question in the supplied PDF. The answer marked in the PDF is retained.",
+    "c": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "a": 2
+  },
+  // Question 98
+  {
+    "q": "A user sends a request to add a loopback interface on a Cisco router through the REST API. Which response status code will the user expect to receive that indicates the request is fulfilled?",
+    "c": [
+      "200",
+      "201",
+      "202",
+      "203"
+    ],
+    "a": 1
+  },
+  // Question 99
+  {
+    "q": "Which two components of XML code are contained within the XML prologue? (Choose two.)",
+    "c": [
+      "the character encoding",
+      "the XML namespaces",
+      "the tag name xml",
+      "the URNs",
+      "the instance objects"
+    ],
+    "a": [
+      0,
+      2
+    ]
+  }
+];
+
+const CONFIG={
+  code:"DEVNET",
+  title:"DevNet Associate Practice Final",
+  subtitle:"Evil Twin Reviewer",
+  description:"Practice the 135 expanded questions from the supplied final exam transcription. Source notes and answer markings are retained."
+};
+const KEYS=["A","B","C","D","E","F","G","H","I"];
+const stage=document.getElementById("stage");
+let opts={set:"all",shuffleQ:true,shuffleC:true,autoAdvance:false},deck=[],at=0,autoTimer=null;
+const pool=()=>opts.set==="all"?BANK.slice():BANK.filter(q=>q.s===+opts.set);
+function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildDeck(list){
+  const qs=opts.shuffleQ?shuffled(list):list.slice();
+  deck=qs.map(q=>({ref:q,order:opts.shuffleC?shuffled(q.c.map((_,i)=>i)):q.c.map((_,i)=>i),
+    picked:null,skipped:false,tempPicks:[]}));at=0}
+const isMulti=q=>Array.isArray(q.a);
+const isRightIdx=(q,i)=>isMulti(q)?q.a.includes(i):i===q.a;
+const sameSet=(a,b)=>a.length===b.length&&[...a].sort().every((v,i)=>v===[...b].sort()[i]);
+const isCorrectPick=(q,p)=>p===null?false:isMulti(q)?sameSet(p,q.a):isRightIdx(q,p);
+const answered=it=>it.picked!==null;
+const stateOf=it=>answered(it)?(isCorrectPick(it.ref,it.picked)?"ok":"no"):(it.skipped?"sk":"");
+const pendingIdx=()=>deck.map((_,i)=>i).filter(i=>!answered(deck[i]));
+function nextPending(f){for(let k=1;k<=deck.length;k++){const i=(f+k)%deck.length;if(!answered(deck[i]))return i}return -1}
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function formatQtext(t){return String(t).split("```").map((p,i)=>i%2?`<pre class="code">${esc(p.trim())}</pre>`:p.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${esc(x).replace(/\n/g,"<br>")}</p>`).join("")).join("")}
+const qCompact=t=>esc(String(t).replace(/```([\s\S]*?)```/g,(m,c)=>" "+c.trim().replace(/\n+/g," ")+" ").replace(/\s+/g," ").trim());
+function correctLabel(q){
+  return isMulti(q)?q.a.map(i=>esc(q.c[i])).join(" &middot; "):esc(q.c[q.a])}
+const pickedLabel=d=>isMulti(d.ref)?d.picked.map(i=>esc(d.ref.c[i])).join(" &middot; "):esc(d.ref.c[d.picked]);
+
+function renderSetup(){
+  clearTimeout(autoTimer);
+  stage.innerHTML=`<div class="field"><p class="lede">${esc(CONFIG.title)} &middot; ${esc(CONFIG.subtitle)}</p><p class="hint">${esc(CONFIG.description)} ${BANK.length} question${BANK.length===1?"":"s"}.</p></div>
+  <div class="field"><p class="lede">Shuffling</p>
+  <label class="switch"><input type="checkbox" id="sq" ${opts.shuffleQ?"checked":""}><span>Shuffle the questions<small>New order every run, so you don't memorize positions.</small></span></label>
+  <label class="switch"><input type="checkbox" id="sc" ${opts.shuffleC?"checked":""}><span>Shuffle the choices<small>Stops you from remembering "the third one".</small></span></label>
+  <label class="switch"><input type="checkbox" id="auto" ${opts.autoAdvance?"checked":""}><span>Move on after a correct answer<small>Waits briefly so you can see the result. Wrong answers stay on screen.</small></span></label></div>
+  <div class="btnrow"><button class="btn" id="go" ${BANK.length?"":"disabled"}>Start reviewing</button></div>${BANK.length?"":'<p class="pending">Add questions to BANK to begin.</p>'}`;
+  stage.querySelector("#sq").addEventListener("change",e=>opts.shuffleQ=e.target.checked);
+  stage.querySelector("#sc").addEventListener("change",e=>opts.shuffleC=e.target.checked);
+  stage.querySelector("#auto").addEventListener("change",e=>opts.autoAdvance=e.target.checked);
+  stage.querySelector("#go").addEventListener("click",()=>{buildDeck(pool());renderQuestion()});
+}
+
+function afterAnswer(){
+  const sk=stage.querySelector("#skip");if(sk)sk.remove();
+  const n=stage.querySelector("#next");n.textContent=(at===deck.length-1&&pendingIdx().length===0)?"See your score":"Next \u25B6";
+  n.focus();
+}
+
+function renderQuestion(){
+  clearTimeout(autoTimer);
+  const it=deck[at],q=it.ref,done=answered(it);
+  const right=deck.filter(d=>stateOf(d)==="ok").length,pend=pendingIdx().length;
+  const meter=deck.map((d,i)=>`<i class="${i===at?"now":stateOf(d)}"></i>`).join("");
+  const jumps=deck.map((d,i)=>`<button class="jump ${stateOf(d)} ${i===at?"now":""}" type="button" data-i="${i}" aria-label="Go to question ${i+1}">${i+1}</button>`).join("");
+  stage.innerHTML=`<div class="meter">${meter}</div>
+  <div class="qhead"><span>Question ${at+1} / ${deck.length}</span><span>${right} correct &middot; ${deck.filter(answered).length} answered</span></div>
+  <div class="grid" id="grid">${jumps}<div class="legend"><s><b style="background:var(--right)"></b>correct</s><s><b style="background:var(--wrong)"></b>wrong</s><s><b style="background:var(--skip)"></b>skipped</s><s><b style="background:var(--rule)"></b>not seen</s></div></div>
+  <h2 class="qtext">${formatQtext(q.q)}${isMulti(q)?`<span class="multinote">choose ${q.a.length}</span>`:""}</h2>
+${q.img ? `<div class="qimg" style="margin: 0 0 1.2rem; text-align: center;"><img src="${esc(q.img)}" alt="Exhibit" style="max-width: 100%; border-radius: 5px; border: 1px solid var(--rule);"></div>` : ""}
+  <div class="choices">${it.order.map((orig,pos)=>{const pk=!done&&isMulti(q)&&it.tempPicks.includes(orig);
+    return `<button class="choice${pk?" picked":""}" type="button" data-orig="${orig}" ${done?"disabled":""} ${isMulti(q)?`aria-pressed="${pk}"`:""}><span class="key">${KEYS[pos]}</span><span class="txt">${esc(q.c[orig])}</span></button>`}).join("")}</div>
+  ${(!done&&isMulti(q))?`<div class="btnrow"><button class="btn sm" id="submitMulti" ${it.tempPicks.length!==q.a.length?"disabled":""}>Submit answer</button><span class="pending">${it.tempPicks.length} of ${q.a.length} selected</span></div>`:""}
+  <div class="verdict" id="verdict"></div>
+  <div class="nav"><button class="btn quiet sm" id="prev" ${at===0?"disabled":""}>&#9664; Previous</button>${done?"":`<button class="btn quiet sm" id="skip">Skip for now</button>`}<span class="spacer"></span><button class="btn sm" id="next">Next &#9654;</button><button class="btn ghost sm" id="finish">Finish &amp; score</button>${pend?`<span class="pending" style="width:100%">${pend} question${pend>1?"s":""} still unanswered</span>`:""}</div>`;
+  const g=stage.querySelector("#grid"),nw=g.querySelector(".jump.now");
+  if(nw&&g.scrollHeight>g.clientHeight+2)g.scrollTop=nw.offsetTop-(g.clientHeight-nw.offsetHeight)/2;
+  stage.querySelectorAll(".jump").forEach(b=>b.addEventListener("click",()=>{at=+b.dataset.i;renderQuestion();toTop()}));
+  stage.querySelector("#prev").addEventListener("click",()=>{if(at>0){at--;renderQuestion();toTop()}});
+  const sk=stage.querySelector("#skip");if(sk)sk.addEventListener("click",()=>{deck[at].skipped=true;goNext()});
+  stage.querySelector("#next").addEventListener("click",goNext);
+  stage.querySelector("#finish").addEventListener("click",renderScore);
+  if(done)reveal(false);
+  else{stage.querySelectorAll(".choice").forEach(b=>{const o=+b.dataset.orig;b.addEventListener("click",()=>isMulti(q)?toggleChoice(o):answer(o))});
+    const sm=stage.querySelector("#submitMulti");if(sm)sm.addEventListener("click",submitMulti)}
+}
+function toggleChoice(o){const it=deck[at],q=it.ref,i=it.tempPicks.indexOf(o);if(i>-1)it.tempPicks.splice(i,1);else if(it.tempPicks.length<q.a.length)it.tempPicks.push(o);renderQuestion()}
+function submitMulti(){const it=deck[at],q=it.ref;if(it.tempPicks.length!==q.a.length)return;it.picked=it.tempPicks.slice();it.skipped=false;reveal(true)}
+function toTop(){if(stage.getBoundingClientRect().top<0)stage.scrollIntoView({block:"start"})}
+function goNext(){if(at<deck.length-1){at++;renderQuestion();toTop();return}const np=nextPending(at);if(np>-1){at=np;renderQuestion();toTop()}else renderScore()}
+function reveal(fresh){
+  const it=deck[at],q=it.ref,ok=isCorrectPick(q,it.picked);
+  stage.querySelectorAll(".choice").forEach(b=>{const o=+b.dataset.orig;b.disabled=true;
+    const was=isMulti(q)?it.picked.includes(o):o===it.picked;
+    if(isRightIdx(q,o)){b.classList.add("right");b.insertAdjacentHTML("beforeend",`<span class="mark">correct</span>`)}
+    else if(was){b.classList.add("wrong");b.insertAdjacentHTML("beforeend",`<span class="mark">your answer</span>`)}
+    else b.classList.add("dim")});
+  const v=stage.querySelector("#verdict");v.className="verdict show "+(ok?"hit":"miss");
+  v.innerHTML=ok?`<b>Correct.</b>`:`<b>Not quite.</b><p>The answer is ${correctLabel(q)}.</p>`;
+  if(fresh){
+    afterAnswer();
+    if(ok&&opts.autoAdvance){
+      const current=at;
+      autoTimer=setTimeout(()=>{if(at===current&&document.getElementById("next"))goNext()},850);
+    }
+  }
+}
+function answer(o){const it=deck[at];if(answered(it))return;it.picked=o;it.skipped=false;reveal(true)}
+
+function reviewItem(d){
+  const q=d.ref,ok=answered(d)&&isCorrectPick(q,d.picked);
+  let body=ok?`<p class="ok">Correct: ${correctLabel(q)}</p>`:(answered(d)?`<p class="yours">You chose: ${pickedLabel(d)}</p>`:`<p class="none">Left unanswered</p>`);
+  if(!ok)body+=`<p class="truth">Answer: ${correctLabel(q)}</p>`;
+  return `<div class="miss ${ok?"hit":(answered(d)?"":"unans")}"><p>${qCompact(q.q)}</p>${body}</div>`;
+}
+function renderScore(){
+  clearTimeout(autoTimer);
+  const done=deck.filter(answered),right=done.filter(d=>isCorrectPick(d.ref,d.picked)).length;
+  const misses=done.filter(d=>!isCorrectPick(d.ref,d.picked)),unans=deck.filter(d=>!answered(d));
+  const pct=deck.length?Math.round(right/deck.length*100):0;
+  const line=unans.length?`Scored out of all ${deck.length} questions \u2014 ${unans.length} left unanswered count as missed.`:pct===100?"Clean run. Shuffle it and see if it holds.":pct>=80?"Solid. Run the missed ones until they're automatic.":pct>=60?"Getting there. The retry below drills only what you missed.":"Worth another pass. Retry the misses first, then the full set.";
+  const redo=[...misses.map(d=>d.ref),...unans.map(d=>d.ref)];
+  stage.innerHTML=`<p class="score"><b>${right}/${deck.length}</b><span>${pct}% correct</span></p>
+  <p class="scoreline">${line}</p>
+  <div class="btnrow"><button class="btn" id="again">Repeat this set</button>${unans.length?`<button class="btn ghost" id="back">Go back and answer ${unans.length}</button>`:""}${redo.length?`<button class="btn ghost" id="redo">Drill the ${redo.length} missed</button>`:""}<button class="btn quiet" id="home">Change settings</button></div>
+  <div class="review"><h2>All ${deck.length} questions \u2014 ${right} correct, ${redo.length} to review</h2>${[...misses,...unans,...done.filter(d=>isCorrectPick(d.ref,d.picked))].map(reviewItem).join("")}</div>`;
+  stage.querySelector("#again").addEventListener("click",()=>{buildDeck(deck.map(d=>d.ref));renderQuestion()});
+  stage.querySelector("#home").addEventListener("click",renderSetup);
+  const bk=stage.querySelector("#back");if(bk)bk.addEventListener("click",()=>{at=pendingIdx()[0];renderQuestion()});
+  const rd=stage.querySelector("#redo");if(rd)rd.addEventListener("click",()=>{buildDeck(redo);renderQuestion()});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.target&&["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;
+  if(e.key==="?"||e.key.toLowerCase()==="d"){
+    e.preventDefault();
+    (e.key==="?"?document.getElementById("help-toggle"):document.getElementById("theme-toggle")).click();
+    return;
+  }
+  if(!deck.length||!document.getElementById("next"))return;
+  const it=deck[at],btns=[...document.querySelectorAll(".choice")];
+  if(e.key.toLowerCase()==="f"){e.preventDefault();document.getElementById("finish").click();return}
+  if(e.key==="ArrowLeft"||e.key.toLowerCase()==="p"){const p=document.getElementById("prev");if(p&&!p.disabled){e.preventDefault();p.click()}return}
+  if(e.key==="Enter"){const sm=document.getElementById("submitMulti");if(sm&&!sm.disabled){e.preventDefault();sm.click();return}}
+  if(e.key==="ArrowRight"||e.key==="Enter"||e.key.toLowerCase()==="n"){const n=document.getElementById("next");if(n){e.preventDefault();n.click()}return}
+  if(e.key.toLowerCase()==="s"){const s=document.getElementById("skip");if(s){e.preventDefault();s.click()}return}
+  if(answered(it)||!btns.length)return;
+  let i=/^[1-9]$/.test(e.key)?+e.key-1:KEYS.indexOf(e.key.toUpperCase());
+  if(i>-1&&btns[i]){e.preventDefault();btns[i].click()}
+});
+function applyTheme(theme){
+  document.documentElement.dataset.theme=theme;
+  const button=document.getElementById("theme-toggle");
+  button.textContent=theme==="dark"?"Light mode":"Dark mode";
+  button.setAttribute("aria-label",`Switch to ${theme==="dark"?"light":"dark"} mode`);
+}
+const savedTheme=(()=>{try{return localStorage.getItem("reviewer-theme")}catch{return null}})();
+applyTheme(savedTheme==="dark"?"dark":"light");
+document.getElementById("theme-toggle").addEventListener("click",()=>{
+  const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  applyTheme(theme);
+  try{localStorage.setItem("reviewer-theme",theme)}catch{}
+});
+document.getElementById("help-toggle").addEventListener("click",()=>{
+  const help=document.getElementById("shortcut-help"),show=help.hidden;
+  help.hidden=!show;
+  document.getElementById("help-toggle").setAttribute("aria-expanded",String(show));
+});
+document.title=CONFIG.title;
+document.getElementById("subject-code").textContent=CONFIG.code;
+document.getElementById("subject-title").textContent=CONFIG.title;
+document.getElementById("subject-subtitle").textContent=CONFIG.subtitle;
+document.getElementById("question-count").textContent=`${BANK.length} question${BANK.length===1?"":"s"}, all multiple choice.`;
+renderSetup();
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>
